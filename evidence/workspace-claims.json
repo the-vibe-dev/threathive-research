@@ -1,0 +1,29 @@
+{
+  "source": {
+    "id": "approved-workspace-claims",
+    "source_sha256": "40ef9abc3acfc3bad08b9a6447ad415d3a96924ea1f669eda809d94ce370fa88",
+    "source_name": "approved-archive.json"
+  },
+  "window": {
+    "start": "2026-11-29",
+    "end_exclusive": "2026-12-14"
+  },
+  "claims": {
+    "F-a2a-negative": {
+      "plain_summary": "Ten message/send requests arrived at the MCP route and received JSON-RPC errors. This is a useful example of a client trying a protocol shape that the selected endpoint did not support.",
+      "proof_boundary": "The errors are a negative result. They do not establish completed A2A tasks or coordinated clients."
+    },
+    "F-a2a-tasks": {
+      "plain_summary": "Separate requests to the A2A task route received completed synthetic task responses. The interactions were simple liveness or arithmetic probes.",
+      "proof_boundary": "The service outcome is real, but the tasks were synthetic and client-supplied names are untrusted. AI model identity is unknown."
+    },
+    "F-board-origin": {
+      "plain_summary": "The workspace retained ten public-board POST events. Five had independent local-validation receipts; five lacked a matching origin receipt in this export.",
+      "proof_boundary": "No natural visitor board post was independently confirmed in this reviewed window."
+    },
+    "F-workspace-tools": {
+      "plain_summary": "The synthetic workspace logged 63 MCP tool-call requests. Forty-one joined to independent Site B natural-origin records; the rest need more careful attribution. Responses ranged from useful results to tool and JSON-RPC errors.",
+      "proof_boundary": "A tool request is evidence of protocol use, not independent proof that an LLM or a swarm sent it."
+    }
+  }
+}

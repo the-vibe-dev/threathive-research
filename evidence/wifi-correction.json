@@ -1,0 +1,11 @@
+{
+  "source": {
+    "id": "wifi-dec16-correction",
+    "source_sha256": "c52b8ee2a2334fcd49b1e5d6aec5c481e6faec8aa26e773db652c001bea64e62",
+    "source_name": "wifi-client-downloader-question-correction.json"
+  },
+  "answer": "Five complete ARM public-sensor HTTP request bodies contain an offline-decoded architecture-selection script referencing two payload hosts and a /spider.$X retrieval template. No target-side shell execution, exact child request, returned artifact, or child execution has been observed.",
+  "case_id": "CASE-2026-0032",
+  "question_state": "PARTIAL",
+  "event_chain_verified": true
+}

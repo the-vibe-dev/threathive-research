@@ -1,0 +1,8 @@
+[
+  {
+    "source_archive": "ThreatHive_13_Week_Verified_Research_Handoff_20261014.zip",
+    "archive_sha256": "d0cc04475845bd23093ca22773e763443579f8766eaa810415b37a1cbbc7a02e",
+    "source_report": "SSH_PROPAGATION_COMPLETE.md",
+    "source_member_sha256": "18f8155a598f4af3cd3acabf6481aab2999a8e2d9929ca54376fe81bc08d396e"
+  }
+]

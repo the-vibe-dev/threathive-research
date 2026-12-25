@@ -1,0 +1,17 @@
+[
+  {
+    "source_relative_path": "src/threathive/evidence/gate.py",
+    "sha256": "c03931f5823f62519fce2adf83dc23f27b1f4e409dbeb82dbc9457ae260f41e0",
+    "use": "adapted teaching example, not verbatim production control"
+  },
+  {
+    "source_relative_path": "src/threathive/reporting/finalization.py",
+    "sha256": "fd7bc53dea8da6ffc4a11646dc133a004b9d60894e2f3b2e75e7434bb1e0c76d",
+    "use": "adapted teaching example, not verbatim production control"
+  },
+  {
+    "source_relative_path": "scripts/public_research/evidence_extracts.py",
+    "sha256": "bafbf721c6cae050587451aded6659aea1239bbb72844236c9aee92f7843d88a",
+    "use": "adapted teaching example, not verbatim production control"
+  }
+]

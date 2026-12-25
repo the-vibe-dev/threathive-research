@@ -1,0 +1,8 @@
+[
+  {
+    "source_archive": "ThreatHive_13_Week_Verified_Research_Handoff_20261014.zip",
+    "archive_sha256": "d0cc04475845bd23093ca22773e763443579f8766eaa810415b37a1cbbc7a02e",
+    "source_report": "WINDOWS_WANNACRY_LINEAGE_COMPLETE.md",
+    "source_member_sha256": "dba1c980022ee78641b928c26cfc104d348b786af940aa6ecab7247f4e379e08"
+  }
+]

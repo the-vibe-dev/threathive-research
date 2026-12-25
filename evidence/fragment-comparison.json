@@ -1,0 +1,29 @@
+{
+  "source": {
+    "id": "fragments",
+    "source_sha256": "3e2402c9b1933be52acb3447e259269b212523f3493a4a398ebcf8d0860653cf",
+    "source_name": "fragment-prefix-verification.json"
+  },
+  "parent_sha256": "94f2e4d8d4436874785cd14e6e6d403507b8750852f7f2040352069a75da4c00",
+  "parent_bytes": 30304472,
+  "fragments": [
+    {
+      "fragment_sha256": "2deb027748b3cdd8bfb5355683e333318c204c62db4dc1045c13b8889336e4d3",
+      "fragment_bytes": 26640384,
+      "parent_prefix_sha256_at_fragment_length": "2deb027748b3cdd8bfb5355683e333318c204c62db4dc1045c13b8889336e4d3",
+      "exact_prefix": true,
+      "capture_date": "2026-11-29",
+      "capture_state": "PARTIAL",
+      "elf_section_header_offset": 30302232
+    },
+    {
+      "fragment_sha256": "6f176ce2dba60eed990a8babacbb1cc99046ac605c32d73e74d6f6edd7dc2f23",
+      "fragment_bytes": 4718592,
+      "parent_prefix_sha256_at_fragment_length": "6f176ce2dba60eed990a8babacbb1cc99046ac605c32d73e74d6f6edd7dc2f23",
+      "exact_prefix": true,
+      "capture_date": "2026-12-11",
+      "capture_state": "PARTIAL",
+      "elf_section_header_offset": 30302232
+    }
+  ]
+}

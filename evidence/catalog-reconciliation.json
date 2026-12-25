@@ -1,0 +1,19 @@
+{
+  "source": {
+    "id": "corrected-sample-dispositions",
+    "source_sha256": "b18b1ba0af90c3d266c76869e93360bc74a1f3b8ae911775130bbfb7accbb4ef",
+    "source_name": "SAMPLE_DISPOSITIONS.csv"
+  },
+  "original_window_identities": 13,
+  "corrected_window_identities": 19,
+  "additional_window_hashes": [
+    "06e12fb657e06e92c20ba5efe66710017c90e2a12898819b3c79152e555007ae",
+    "256fff3dae1bb819c8b21fdc807795c3301354797ed8714b363e532c8602a94e",
+    "4fbcfb4cecbe39248de53e9564d34d26d3a6053b91183eb4d0cd2598db9f0123",
+    "92bc02116a72b13d359ba88e0984ea09d2eb230fbf711d92a0c961e08274a09e",
+    "da44647e86af7fd3f59ef1e48ea1e67dca3abf39b2798f563e584bfb9d6c12e9",
+    "fd4a9f9fbe42d571893a962413232da4b64057d3602a533f4a8493d646b2e198"
+  ],
+  "portfolio_unique_identities": 24,
+  "warning": "Follow-up dispositions preserve their recorded state. Historical execution does not establish original-transfer completeness or present execution eligibility."
+}

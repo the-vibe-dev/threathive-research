@@ -1,0 +1,15 @@
+{
+  "provenance": {
+    "source_archive": "ThreatHive_2026-11-21_Exact_Loader_And_PHP_Canary_Followup.zip",
+    "archive_sha256": "5a17c7bc0fd27ea14481eccbc290269e7e20eafd5d6edae55fa262691277ced7",
+    "source_report": "canary-observation.json",
+    "source_member_sha256": "40ff0ff25719621fa09300da618bdcf717308e392ebcf3752eecabd583849919"
+  },
+  "extract": {
+    "schema": "threathive.php-public-canary-observation.v1",
+    "case_id": "CASE-2026-0026",
+    "checked_at_utc": "2026-11-21T21:59:00.379010Z",
+    "matching_event_count": 0,
+    "token_sha256": "4c48ea33efa4550ff104c22568ca85fee305050b3cdfcc06df8c94a2816e9d5c"
+  }
+}

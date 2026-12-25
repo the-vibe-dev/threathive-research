@@ -1,0 +1,10 @@
+--- a/scripts/public_research/build_release.py
++++ b/scripts/public_research/build_release.py
+@@ -325,6 +325,7 @@
+                 "about": "ⓘ",
+             }[key]
+             nav += f'<a class="nav-item {"active" if active == key else ""}" href="/{key}/">{icon} <span>{NAV[key]}</span></a>'
++    nav += '<a class="nav-item" href="https://github.com/the-vibe-dev/threathive-research">Research repository</a>'
+     return (
+         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+         f'<title>{esc(title)} · ThreatHive Research</title><link rel="icon" href="/assets/fav.jpg"><link rel="stylesheet" href="/{CSS_NAME}"></head><body>'
