@@ -18,6 +18,9 @@ The default URL prefix is `/threathive-research/`. For a different project path,
 
 ## Pages deployment
 
+Activation was attempted on December 25, 2026. GitHub returned HTTP 422: “Your current plan does not support GitHub Pages for this repository.” The site is built and pushed, but not live. Repository visibility was not changed. [Machine-readable deployment status](deployment.json) retains the exact result.
+
+
 The intended GitHub Pages source is branch `main`, folder `/docs`, with `.nojekyll` preventing template processing. The prebuilt output does not need a custom deployment workflow. GitHub still controls Pages availability and build infrastructure; private-repository eligibility and any account restrictions apply.
 
 The repository must remain private unless the owner separately changes that decision. A Pages site can be publicly readable even when its source repository is private. The public output contains only the curated publication allowlist.

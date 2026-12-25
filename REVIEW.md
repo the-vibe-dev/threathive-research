@@ -34,3 +34,9 @@ GitHub Actions run 51702067660 did not start any job steps because GitHub report
 ## Release state
 
 Private review edition. The owner must separately decide to make it public. LinkedIn text is a draft, and the public-site backlink remains undeployed. No full-repository clean-CI or fresh penetration-test claim is made.
+
+## December 25 reading-site update
+
+Added 23 static pages, investigation search and topic filters, sample search/completeness filters, article contents, related reading, previous/next links and phone-width navigation. All 16 local tests passed, including page/anchor validation and a regression ensuring Markdown navigation cannot contaminate search results. Local Playwright checks passed at 1440×1100 and 390×844 with no page overflow or JavaScript errors. The remote Browser tool could not access the loopback preview; local Playwright was used instead.
+
+GitHub Pages activation returned HTTP 422 because the current account plan does not support Pages for this private repository. The built site remains under docs, and source visibility remains PRIVATE. No public-site deployment or visibility change was performed.
