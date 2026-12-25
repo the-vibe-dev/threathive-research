@@ -64,4 +64,4 @@ By **Charles Vosburgh** · [GitHub](https://github.com/the-vibe-dev)
 
 [Credits and license](NOTICE.md) · [Publication method](MAINTAINING.md) · [LinkedIn launch draft](launch/linkedin.md)
 
-The source repository remains private for review. A curated GitHub Pages reading site is built under `docs/`. GitHub currently blocks Pages activation for this private repository under the account plan; the site is not live. See [Pages status](site/deployment.json). No malware downloads or operational secrets are included.
+The source repository is public following owner approval. The GitHub Pages site publishes the curated `docs/` output. See [deployment status](site/deployment.json). No malware downloads or operational secrets are included.

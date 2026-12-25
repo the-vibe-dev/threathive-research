@@ -1,4 +1,4 @@
-# LinkedIn launch draft — publish only after repository review
+# LinkedIn launch draft
 
 I built ThreatHive to follow internet-facing activity from the first request to an evidence-backed finding.
 
@@ -21,4 +21,4 @@ Repository: https://github.com/the-vibe-dev/threathive-research
 
 ---
 
-Publishing note: the repository link will work for the public only after visibility is deliberately changed. This draft has not been posted.
+Publishing note: the repository is now public with owner approval. This draft has not been posted.

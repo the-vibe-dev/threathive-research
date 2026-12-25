@@ -1,12 +1,11 @@
 {
-  "status": "BLOCKED_PRIVATE_REPOSITORY_PLAN",
-  "checked_at_utc": "2026-12-25T01:46:52.442524+00:00",
-  "repository_visibility": "PRIVATE",
+  "status": "DEPLOYING",
+  "checked_at_utc": "2026-12-25T01:49:06.993419+00:00",
+  "repository_visibility": "PUBLIC",
   "source_branch": "main",
   "source_path": "/docs",
-  "intended_url": "https://the-vibe-dev.github.io/threathive-research/",
+  "url": "https://the-vibe-dev.github.io/threathive-research/",
   "live": false,
-  "github_http_status": 422,
-  "github_message": "Your current plan does not support GitHub Pages for this repository.",
-  "next_step": "Use a GitHub plan that supports Pages for private repositories, or obtain owner approval before changing repository visibility. Existing account Actions restrictions must also be resolved if they block the Pages build."
+  "https_enforced": true,
+  "previous_blocker": "Private-repository plan restriction; resolved by explicit owner-authorized public visibility."
 }
