@@ -14,7 +14,8 @@ The part I care about most is the boundary between observation and conclusion. A
 
 ThreatHive brings together collection, verified evidence handling, isolated analysis, case continuity, detection research and public reporting. The repository includes diagrams, sample identities, source hashes and offline examples of the controls behind those decisions.
 
-Research: https://research.sechive.ai/
+Portfolio: https://the-vibe-dev.github.io/threathive-research/
+Live research: https://research.sechive.ai/
 Repository: https://github.com/the-vibe-dev/threathive-research
 
 #CyberSecurity #DetectionEngineering #MalwareAnalysis #ThreatResearch

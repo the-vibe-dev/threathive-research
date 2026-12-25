@@ -27,9 +27,9 @@ The new repository contains no malware binaries, raw capture archives, private l
 
 Screenshots are offline renderings of the retained static release. The live-feed screenshot uses a separately hash-verified December 25 sanitized snapshot, identified in the screenshot receipt; it is not a live connection. See the image captions.
 
-## Hosted CI limitation
+## Initial hosted CI limitation (subsequently resolved)
 
-GitHub Actions run 51702067660 did not start any job steps because GitHub reported an account billing/spending-limit restriction. This is a hosted-runner availability blocker, not a passing CI result. Eight local control tests and the export validator passed. The workflow remains configured for use after the account restriction is resolved.
+GitHub Actions run 51702067660 did not start any job steps because GitHub reported an account billing/spending-limit restriction. This is a hosted-runner availability blocker, not a passing CI result. Eight local control tests and the export validator passed. After the owner-authorized public release, the integrity workflow ran successfully (run 51704527639). The earlier failure remains a historical result.
 
 ## Release state
 
@@ -44,3 +44,7 @@ GitHub Pages activation returned HTTP 422 because the current account plan does 
 ## Public release authorization
 
 On December 25, the owner explicitly requested public visibility and Pages publication. The repository visibility was changed to PUBLIC, and the Pages API accepted the main/docs configuration with HTTPS enforced. See site/deployment.json for the latest verified build and availability state.
+
+## Live publication verification
+
+The GitHub Pages URL returned HTTP 200. All 56 published files, covering 23 HTML pages and their supporting assets/data, matched the local hashes. HTTPS is enforced. The public repository integrity workflow passed. The previous private-repository plan blocker is resolved by the explicit visibility change.

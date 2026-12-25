@@ -8,7 +8,7 @@ ThreatHive is my honeynet collection and malware research platform. I built it t
 
 This repository is the curated research and engineering companion to the [public research site](https://research.sechive.ai/). It contains eight investigations, six system chapters, a reviewed artifact catalog, sanitized evidence, and small offline code examples. It is a portfolio edition, not a turnkey lab installer.
 
-**[Website build and preview](site/README.md) · [Explore investigations](investigations/README.md) · [System design](system/README.md) · [Sample catalog](samples/README.md) · [Live site](https://research.sechive.ai/live/)**
+**[Read the website](https://the-vibe-dev.github.io/threathive-research/) · [Website build](site/README.md) · [Explore investigations](investigations/README.md) · [System design](system/README.md) · [Sample catalog](samples/README.md) · [Live site](https://research.sechive.ai/live/)**
 
 ## A clearer way to explore
 
@@ -64,4 +64,4 @@ By **Charles Vosburgh** · [GitHub](https://github.com/the-vibe-dev)
 
 [Credits and license](NOTICE.md) · [Publication method](MAINTAINING.md) · [LinkedIn launch draft](launch/linkedin.md)
 
-The source repository is public following owner approval. The GitHub Pages site publishes the curated `docs/` output. See [deployment status](site/deployment.json). No malware downloads or operational secrets are included.
+The source repository is public following owner approval. The [GitHub Pages site](https://the-vibe-dev.github.io/threathive-research/) is live and publishes the curated `docs/` output. See [deployment status](site/deployment.json). No malware downloads or operational secrets are included.

@@ -1,11 +1,16 @@
 {
-  "status": "DEPLOYING",
-  "checked_at_utc": "2026-12-25T01:49:06.993419+00:00",
+  "status": "LIVE",
+  "verified_at_utc": "2026-12-25T01:50:11.908655+00:00",
   "repository_visibility": "PUBLIC",
   "source_branch": "main",
   "source_path": "/docs",
   "url": "https://the-vibe-dev.github.io/threathive-research/",
-  "live": false,
+  "live": true,
   "https_enforced": true,
+  "verified_published_files": 56,
+  "public_files_match_local_hashes": true,
+  "integrity_workflow_run": 51704527639,
+  "integrity_workflow_conclusion": "success",
+  "initial_pages_successful_run": 51704441064,
   "previous_blocker": "Private-repository plan restriction; resolved by explicit owner-authorized public visibility."
 }
