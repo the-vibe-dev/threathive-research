@@ -1,0 +1,29 @@
+[
+  {
+    "image": "homepage.png",
+    "source_url": "https://research.sechive.ai/",
+    "source_html_sha256": "2cefcd8e809e9a494fb8aacdc0b03ab89a62820852d78a1532df735c61612be3",
+    "network": "blocked; local retained release only",
+    "capture_date": "2026-12-25",
+    "retained_feed_sha256": null,
+    "retained_feed_generated_at_utc": null
+  },
+  {
+    "image": "investigation.png",
+    "source_url": "https://research.sechive.ai/hall-of-fame/php-archive-portal/",
+    "source_html_sha256": "7c4096b11f16bfaee798d616433c6f3dc8c5b6bce2ade4812418facd33592915",
+    "network": "blocked; local retained release only",
+    "capture_date": "2026-12-25",
+    "retained_feed_sha256": null,
+    "retained_feed_generated_at_utc": null
+  },
+  {
+    "image": "live-interface.png",
+    "source_url": "https://research.sechive.ai/live/",
+    "source_html_sha256": "dc78d259bb93121a200c185a14010ac68a3e3850df4034fce9dae9ed083b1fae",
+    "network": "blocked; local retained release only",
+    "capture_date": "2026-12-25",
+    "retained_feed_sha256": "db632216f6e876ec0dfc0064808b68896e5cf6ea97c4629d0ef49e189e09a614",
+    "retained_feed_generated_at_utc": "2026-12-25T01:28:05.887888Z"
+  }
+]

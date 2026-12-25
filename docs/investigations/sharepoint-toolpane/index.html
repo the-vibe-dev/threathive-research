@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The public sensor retained exactly 4,096 bytes of a request that declared 10,115. Offline decoding still exposed ToolPane serialization and an embedded MZ prefix."><meta name="theme-color" content="#17313d"><title>A SharePoint-shaped fragment exposed a capture defect · ThreatHive Research</title><link rel="icon" href="/threathive-research/assets/thumb.png"><link rel="stylesheet" href="/threathive-research/assets/site.css"><script src="/threathive-research/assets/site.js" defer></script></head><body class="article-bg" data-item-name="results"><a class="skip" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"></div><header class="header"><div class="header-inner"><a class="brand" href="/threathive-research/"><img src="/threathive-research/assets/thumb.png" alt="" width="44" height="44"><span><b>THREATHIVE</b><small>Research</small></span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Primary"><a href="/threathive-research/">Overview</a><a href="/threathive-research/investigations/" aria-current="page">Investigations</a><a href="/threathive-research/system/">System</a><a href="/threathive-research/samples/">Samples</a></nav><a class="external" href="https://research.sechive.ai/">Live research <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></header><main id="main"><div class="article-shell"><div class="article-heading"><nav class="breadcrumbs" aria-label="Breadcrumb"><a class="" href="/threathive-research/">Home</a><span>/</span><a class="" href="/threathive-research/investigations/">Investigations</a></nav><h1>A SharePoint-shaped fragment exposed a capture defect</h1><p class="lead">The public sensor retained exactly 4,096 bytes of a request that declared 10,115. Offline decoding still exposed ToolPane serialization and an embedded MZ prefix.</p><div class="article-meta"><span>Web attacks</span><span>3 min read</span><span>Reviewed Dec 25, 2026</span></div></div><div class="reading-layout"><aside class="side-nav" aria-label="Related reading"><strong>Investigations</strong><a href="/threathive-research/investigations/arm-loader/">One loader. Ten binaries.</a><a href="/threathive-research/investigations/wannacry-cargo/">Different wrappers, convergent cargo</a><a href="/threathive-research/investigations/php-archive-portal/">Three archives. One PHP payload.</a><a href="/threathive-research/investigations/ssh-propagation/">After the scanner found a local success</a><a href="/threathive-research/investigations/wifi-loader/">A downloader hidden in a Wi-Fi setting</a><a href="/threathive-research/investigations/elf-fragments/">New hashes. Incomplete captures.</a><a href="/threathive-research/investigations/sharepoint-toolpane/" aria-current="page">When a short read changed the lab</a><a href="/threathive-research/investigations/agent-workspace/">Protocol use is not AI identity</a></aside><div><details class="mobile-contents"><summary>On this page</summary><a href="#research-question">Research question</a><a href="#method-and-retained-findings">Method and retained findings</a><a href="#what-changed-our-understanding">What changed our understanding</a><a href="#defensive-use">Defensive use</a><a href="#the-length-calculation">The length calculation</a><a href="#conclusion-and-limits">Conclusion and limits</a></details><article class="prose"><h2 id="research-question">Research question</h2>
+<p>Was a short request a small payload, an interrupted transfer, or a collector bug?</p>
+<aside class="evidence-callout"><strong>Evidence scope.</strong> Historical capture and follow-up dates are retained below. Portfolio review: December 25, 2026. This article does not assert a new capture or a new execution.</aside>
+<h2 id="method-and-retained-findings">Method and retained findings</h2>
+<h3 id="week-13-sharepoint-toolpane-request">Week 13 SharePoint ToolPane request</h3>
+<p>Two partial POST captures targeted a SharePoint ToolPane-style path. The larger retained object was exactly 4,096 bytes only because the TCP listener performed one <code>recv(4096)</code> and finalized the session; the HTTP request declared Content-Length 10,115. The retained object contained a 352-byte header and 3,744 body bytes, leaving 6,371 declared body bytes unavailable.</p>
+<p>Offline decoding exposed <code>MSOTlPn_DWP</code>, PerformancePoint/Scorecard material, <code>ExcelDataSet</code>, <code>CompressedDataTable</code>, DataSet/XmlDiffGram, ExpandedWrapper, LosFormatter, ObjectDataProvider/Deserialize and an embedded <code>MZ</code> prefix. This strongly matches ToolShell/CVE-2025-53770 exploitation structure, but the missing bytes prevent a complete exploit object or execution claim.</p>
+<p>The listener was repaired to read until HTTP completion or bounded limits. A 5,000-byte inert canary verified multi-read preservation. Suricata syntax and one positive/benign negative pair passed; Zeek, Splunk and WAF logic were also packaged.</p>
+<h2 id="what-changed-our-understanding">What changed our understanding</h2>
+<p>The fixed 4,096-byte cutoff led back to a single socket read. Repairing the reader improved future evidence; it did not recover the missing bytes from the historical request. An inert multi-read canary tested the engineering correction without replaying an exploit.</p>
+<h2 id="defensive-use">Defensive use</h2>
+<p>Detection validation and transport completeness must be separate. A recognizable request structure can support a candidate alert while the payload stays incomplete and static-only.</p>
+<h2 id="the-length-calculation">The length calculation</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table, scroll horizontally on small screens"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align: right;">Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entire retained request</td>
+<td style="text-align: right;">4,096</td>
+</tr>
+<tr>
+<td>Retained headers</td>
+<td style="text-align: right;">352</td>
+</tr>
+<tr>
+<td>Retained body</td>
+<td style="text-align: right;">3,744</td>
+</tr>
+<tr>
+<td>Declared body length</td>
+<td style="text-align: right;">10,115</td>
+</tr>
+<tr>
+<td>Missing declared body bytes</td>
+<td style="text-align: right;">6,371</td>
+</tr>
+</tbody>
+</table></div>
+<p>Content-Length describes the body, not the whole request. Comparing 10,115 directly with the 4,096-byte capture would undercount the missing body bytes by the header length. The separate measurements make that accounting error visible.</p>
+<p>The repaired reader's acceptance criteria included preserving more than one socket read and distinguishing completion from a timeout or configured cap. The historical request stays incomplete regardless of whether the new inert canary passes. This is a general lesson for research pipelines: repair evidence validates the corrected implementation, while original-capture evidence describes what was actually available to the analyst.</p>
+<h2 id="conclusion-and-limits">Conclusion and limits</h2>
+<p>The captured request remains incomplete; its structure matches ToolShell, but execution and a full payload are unproven.</p>
+<p>The source record is an investigation result, not a claim of current fleet readiness. No malware bytes or working attack chain accompanies this article.</p>
+<p><a href="/threathive-research/evidence/sharepoint-toolpane-sources.json">Source hashes</a> · <a href="https://research.sechive.ai/hall-of-fame/sharepoint-toolpane/">Public investigation</a></p><nav class="pager" aria-label="Continue reading"><a class="" href="/threathive-research/investigations/elf-fragments/"><small>Previous</small>New hashes. Incomplete captures.</a><a class="" href="/threathive-research/investigations/agent-workspace/"><small>Next</small>Protocol use is not AI identity</a></nav></article></div><aside class="toc"><strong>On this page</strong><nav aria-label="On this page"><a href="#research-question">Research question</a><a href="#method-and-retained-findings">Method and retained findings</a><a href="#what-changed-our-understanding">What changed our understanding</a><a href="#defensive-use">Defensive use</a><a href="#the-length-calculation">The length calculation</a><a href="#conclusion-and-limits">Conclusion and limits</a></nav></aside></div></div></main><footer class="footer"><div class="container footer-inner"><span><strong>ThreatHive</strong> · Evidence first. Claims bounded.</span><div><a class="" href="/threathive-research/methodology/">Methodology</a><a class="" href="/threathive-research/examples/">Code examples</a><a class="" href="/threathive-research/about/">About</a><a href="https://github.com/the-vibe-dev/threathive-research">GitHub</a></div></div></footer></body></html>

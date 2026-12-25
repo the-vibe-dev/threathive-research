@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Parent DLLs exported PlayGame, installed Windows services in contained runs, and dropped executables. Recursive carving found different wrappers around a convergent logical .wnry inventory."><meta name="theme-color" content="#17313d"><title>Windows DLL lineage: different wrappers, convergent cargo · ThreatHive Research</title><link rel="icon" href="/threathive-research/assets/thumb.png"><link rel="stylesheet" href="/threathive-research/assets/site.css"><script src="/threathive-research/assets/site.js" defer></script></head><body class="article-bg" data-item-name="results"><a class="skip" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"></div><header class="header"><div class="header-inner"><a class="brand" href="/threathive-research/"><img src="/threathive-research/assets/thumb.png" alt="" width="44" height="44"><span><b>THREATHIVE</b><small>Research</small></span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Primary"><a href="/threathive-research/">Overview</a><a href="/threathive-research/investigations/" aria-current="page">Investigations</a><a href="/threathive-research/system/">System</a><a href="/threathive-research/samples/">Samples</a></nav><a class="external" href="https://research.sechive.ai/">Live research <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></header><main id="main"><div class="article-shell"><div class="article-heading"><nav class="breadcrumbs" aria-label="Breadcrumb"><a class="" href="/threathive-research/">Home</a><span>/</span><a class="" href="/threathive-research/investigations/">Investigations</a></nav><h1>Windows DLL lineage: different wrappers, convergent cargo</h1><p class="lead">Parent DLLs exported PlayGame, installed Windows services in contained runs, and dropped executables. Recursive carving found different wrappers around a convergent logical .wnry inventory.</p><div class="article-meta"><span>Malware</span><span>3 min read</span><span>Reviewed Dec 25, 2026</span></div></div><div class="reading-layout"><aside class="side-nav" aria-label="Related reading"><strong>Investigations</strong><a href="/threathive-research/investigations/arm-loader/">One loader. Ten binaries.</a><a href="/threathive-research/investigations/wannacry-cargo/" aria-current="page">Different wrappers, convergent cargo</a><a href="/threathive-research/investigations/php-archive-portal/">Three archives. One PHP payload.</a><a href="/threathive-research/investigations/ssh-propagation/">After the scanner found a local success</a><a href="/threathive-research/investigations/wifi-loader/">A downloader hidden in a Wi-Fi setting</a><a href="/threathive-research/investigations/elf-fragments/">New hashes. Incomplete captures.</a><a href="/threathive-research/investigations/sharepoint-toolpane/">When a short read changed the lab</a><a href="/threathive-research/investigations/agent-workspace/">Protocol use is not AI identity</a></aside><div><details class="mobile-contents"><summary>On this page</summary><a href="#research-question">Research question</a><a href="#method-and-retained-findings">Method and retained findings</a><a href="#what-changed-our-understanding">What changed our understanding</a><a href="#defensive-use">Defensive use</a><a href="#identity-at-each-layer">Identity at each layer</a><a href="#conclusion-and-limits">Conclusion and limits</a></details><article class="prose"><h2 id="research-question">Research question</h2>
+<p>Do changed parent hashes represent different behavior, different packaging, or a shared embedded inventory?</p>
+<aside class="evidence-callout"><strong>Evidence scope.</strong> Historical capture and follow-up dates are retained below. Portfolio review: December 25, 2026. This article does not assert a new capture or a new execution.</aside>
+<h2 id="method-and-retained-findings">Method and retained findings</h2>
+<h3 id="wannacry-compatible-windows-lineage">WannaCry-compatible Windows lineage</h3>
+<p>Week 10 established complete parent DLLs exporting <code>PlayGame</code>, service installation through <code>mssecsvc2.0</code>/<code>mssecsvc2.1</code>, and dropped <code>mssecsvc.exe</code>/<code>mssecsvr.exe</code> relationships. Resource extraction promoted embedded PE files rather than treating them as strings. A selected closely related pair differed by eight bytes while retaining comparable code structure; that narrow result is not generalized to every parent.</p>
+<p>Week 11 recursive analysis followed W/101 to the first PE, R/1831 to a second executable, and then into archive resources. Seven outer/second-level wrappers produced four physical archive hashes, but the logical metadata converged: two 32-entry XIA inventories matched; two 16-entry appended archives matched the corresponding subset; common messages and <code>r.wnry</code> matched; every archive declared <code>s.wnry</code> as 3,038,286 bytes with packed size 3,009,375 and CRC <code>6B346763</code>.</p>
+<p>7-Zip returned unexpected-end, headers, unconfirmed-start and encrypted-file data errors. Extracted <code>s.wnry</code> sizes therefore represent partial recovery, not distinct payloads. Final assessment: structurally different wrappers and physical archive representations around the same logical WannaCry-style cargo inventory.</p>
+<h2 id="what-changed-our-understanding">What changed our understanding</h2>
+<p>Recursive resource analysis made the parent-to-child relationship reviewable. Physical archive identity and logical inventory identity answer different questions. Extraction failures were retained rather than being converted into new malware variants.</p>
+<h2 id="defensive-use">Defensive use</h2>
+<p>Service creation and dropped-file relationships are stronger investigation pivots than a family label alone. Match a specific sample and experiment before making a behavioral assertion; provider labels are supporting context.</p>
+<h2 id="identity-at-each-layer">Identity at each layer</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table, scroll horizontally on small screens"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What was compared</th>
+<th>What it does not imply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent DLL</td>
+<td>Exact bytes, exports and code structure</td>
+<td>Every related parent behaves identically</td>
+</tr>
+<tr>
+<td>Extracted PE resources</td>
+<td>Resource lineage and child identities</td>
+<td>Extraction alone proves child execution</td>
+</tr>
+<tr>
+<td>Archive wrappers</td>
+<td>Physical hashes and structure</td>
+<td>Each wrapper contains novel logical cargo</td>
+</tr>
+<tr>
+<td>Logical inventory</td>
+<td>Entry metadata and shared contents</td>
+<td>Every declared entry was recovered completely</td>
+</tr>
+</tbody>
+</table></div>
+<p>This layered view is more useful than a single family verdict. A service observed during a contained parent run is a runtime finding for that experiment. A resource extracted from the same parent is a derived object. An incomplete archive member remains an extraction limitation, even when its declared metadata resembles a well-known payload.</p>
+<p>The later November/December DLL comparisons provide a separate static-lineage observation: unchanged executable-section hashes can coexist with changed resource bytes. Those later captures must retain their own transfer-completeness and execution status. The historical parent run cannot supply missing provenance for a new transfer.</p>
+<h2 id="conclusion-and-limits">Conclusion and limits</h2>
+<p>Partial s.wnry extraction remains partial; this is WannaCry-compatible lineage, not a claim of a new ransomware outbreak.</p>
+<p>The source record is an investigation result, not a claim of current fleet readiness. No malware bytes or working attack chain accompanies this article.</p>
+<p><a href="/threathive-research/evidence/wannacry-cargo-sources.json">Source hashes</a> · <a href="https://research.sechive.ai/hall-of-fame/wannacry-cargo/">Public investigation</a></p><nav class="pager" aria-label="Continue reading"><a class="" href="/threathive-research/investigations/arm-loader/"><small>Previous</small>One loader. Ten binaries.</a><a class="" href="/threathive-research/investigations/php-archive-portal/"><small>Next</small>Three archives. One PHP payload.</a></nav></article></div><aside class="toc"><strong>On this page</strong><nav aria-label="On this page"><a href="#research-question">Research question</a><a href="#method-and-retained-findings">Method and retained findings</a><a href="#what-changed-our-understanding">What changed our understanding</a><a href="#defensive-use">Defensive use</a><a href="#identity-at-each-layer">Identity at each layer</a><a href="#conclusion-and-limits">Conclusion and limits</a></nav></aside></div></div></main><footer class="footer"><div class="container footer-inner"><span><strong>ThreatHive</strong> · Evidence first. Claims bounded.</span><div><a class="" href="/threathive-research/methodology/">Methodology</a><a class="" href="/threathive-research/examples/">Code examples</a><a class="" href="/threathive-research/about/">About</a><a href="https://github.com/the-vibe-dev/threathive-research">GitHub</a></div></div></footer></body></html>

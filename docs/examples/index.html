@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Three offline examples show conservative eligibility, ordered finalization and public projection."><meta name="theme-color" content="#17313d"><title>Small controls. Explicit boundaries. · ThreatHive Research</title><link rel="icon" href="/threathive-research/assets/thumb.png"><link rel="stylesheet" href="/threathive-research/assets/site.css"><script src="/threathive-research/assets/site.js" defer></script></head><body class="" data-item-name="results"><a class="skip" href="#main">Skip to content</a><header class="header"><div class="header-inner"><a class="brand" href="/threathive-research/"><img src="/threathive-research/assets/thumb.png" alt="" width="44" height="44"><span><b>THREATHIVE</b><small>Research</small></span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Primary"><a href="/threathive-research/">Overview</a><a href="/threathive-research/investigations/">Investigations</a><a href="/threathive-research/system/">System</a><a href="/threathive-research/samples/">Samples</a></nav><a class="external" href="https://research.sechive.ai/">Live research <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></header><main id="main"><div class="container"><div class="method"><div class="intro"><h1>Small controls. Explicit boundaries.</h1><p>Three offline examples show conservative eligibility, ordered finalization and public projection.</p></div><div class="prose"><p>These small adaptations demonstrate three controls from ThreatHive's evidence gate, report finalization and public-evidence projection code. They use synthetic metadata only and are deliberately independent of production infrastructure.</p>
+<ul>
+<li><code>eligibility</code>: a conservative candidate-for-review decision. It grants no execution permission and implements no manual override. Unlike the operational gate, this teaching version requires explicitly VALID structure.</li>
+<li><code>Finalization</code>: stages must be completed in order with evidence receipts.</li>
+<li><code>public_projection</code>: bounded fields and constrained values; credentials and arbitrary text cannot pass through.</li>
+</ul>
+<p>Run the tests from the repository root with <code>python3 -m unittest discover -s tests -v</code>. The production system has additional preflight, containment, recovery, attribution and review requirements. These examples are not substitutes for those controls.</p><h2 id="implementation">Read the implementation</h2><pre><code>&quot;&quot;&quot;Offline teaching adaptations of ThreatHive evidence/reporting controls.
+
+No execution, network, acquisition, deployment or override interface.
+&quot;&quot;&quot;
+
+def eligibility(record):
+    checks = {
+        &quot;hash_unverified&quot;: record.get(&quot;hash_verified&quot;) is True,
+        &quot;transfer_incomplete&quot;: record.get(&quot;capture_state&quot;) == &quot;COMPLETE&quot;,
+        &quot;structure_unverified&quot;: record.get(&quot;structural_state&quot;) == &quot;VALID&quot;,
+        &quot;architecture_unknown&quot;: bool(record.get(&quot;architecture&quot;)),
+        &quot;provenance_missing&quot;: bool(record.get(&quot;evidence_id&quot;)),
+    }
+    reasons = [reason for reason, passed in checks.items() if not passed]
+    return {&quot;eligible_for_further_review&quot;: not reasons, &quot;reasons&quot;: reasons}
+
+
+class Finalization:
+    stages = (&quot;evidence&quot;, &quot;assessment&quot;, &quot;review&quot;, &quot;publication&quot;)
+
+    def __init__(self):
+        self.receipts = []
+
+    def complete(self, stage, evidence_id):
+        if len(self.receipts) == len(self.stages):
+            raise ValueError(&quot;already finalized&quot;)
+        if stage != self.stages[len(self.receipts)] or not evidence_id.strip():
+            raise ValueError(&quot;ordered stage and evidence receipt required&quot;)
+        self.receipts.append({&quot;stage&quot;: stage, &quot;evidence_id&quot;: evidence_id})
+
+
+def public_projection(record):
+    # Field selection is one layer, not a general-purpose free-text sanitizer.
+    # Constrain both the allowed keys and their values.
+    import re
+    result = {}
+    digest = record.get(&quot;sha256&quot;)
+    if isinstance(digest, str) and re.fullmatch(r&quot;[a-f0-9]{64}&quot;, digest):
+        result[&quot;sha256&quot;] = digest
+    state = record.get(&quot;capture_state&quot;)
+    if state in {&quot;COMPLETE&quot;, &quot;PARTIAL&quot;, &quot;COMPLETENESS_UNKNOWN&quot;}:
+        result[&quot;capture_state&quot;] = state
+    if type(record.get(&quot;execution_observed&quot;)) is bool:
+        result[&quot;execution_observed&quot;] = record[&quot;execution_observed&quot;]
+    return result
+</code></pre><a class="" href="/threathive-research/examples/controls.py">Download Python example</a></div></div></div></main><footer class="footer"><div class="container footer-inner"><span><strong>ThreatHive</strong> · Evidence first. Claims bounded.</span><div><a class="" href="/threathive-research/methodology/">Methodology</a><a class="" href="/threathive-research/examples/">Code examples</a><a class="" href="/threathive-research/about/">About</a><a href="https://github.com/the-vibe-dev/threathive-research">GitHub</a></div></div></footer></body></html>

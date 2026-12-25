@@ -1,5 +1,9 @@
 # Windows DLL lineage: different wrappers, convergent cargo
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [Investigations index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 > Parent DLLs exported PlayGame, installed Windows services in contained runs, and dropped executables. Recursive carving found different wrappers around a convergent logical .wnry inventory.
 
 **Research question.** Do changed parent hashes represent different behavior, different packaging, or a shared embedded inventory?
@@ -44,3 +48,9 @@ Partial s.wnry extraction remains partial; this is WannaCry-compatible lineage, 
 The source record is an investigation result, not a claim of current fleet readiness. No malware bytes or working attack chain accompanies this article.
 
 [Source hashes](../evidence/wannacry-cargo-sources.json) · [Public investigation](https://research.sechive.ai/hall-of-fame/wannacry-cargo/) · [All investigations](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: One loader. Ten binaries.](arm-loader.md) · [Next: Three archives. One PHP payload.](php-archive-portal.md)
+<!-- repo-nav:end -->

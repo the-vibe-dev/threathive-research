@@ -1,5 +1,9 @@
 # Public publishing and AI research
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [System index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 The public site is a static research display with an independently refreshed sanitized live feed. Reviewed cases require approved, hash-pinned source objects. A manifest verifies release files before the origin switches to the new generation; prior generations provide a rollback target.
 
 ![Publication boundary](../assets/publishing.svg)
@@ -13,3 +17,9 @@ The synthetic agent workspace records discovery, tools, response-dependent inter
 Newer private intelligence APIs and evaluation primitives have source implementations with outstanding deployment and interoperability gates. A simulator is not a production response executor, and a scoring function is not an executed agent benchmark. This portfolio makes no autonomous-SOC deployment claim.
 
 [Source identity](../evidence/system-publishing.json) · [System index](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: Cases & detection](detection.md)
+<!-- repo-nav:end -->

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "arm-loader-0",
+    "sha256": "bdbab573cd5f8a54e6df536fbd108c7b947e7bf791ea45cf2ca7064e131e14c7"
+  },
+  {
+    "id": "wannacry-cargo-0",
+    "sha256": "dba1c980022ee78641b928c26cfc104d348b786af940aa6ecab7247f4e379e08"
+  },
+  {
+    "id": "ssh-propagation-0",
+    "sha256": "18f8155a598f4af3cd3acabf6481aab2999a8e2d9929ca54376fe81bc08d396e"
+  },
+  {
+    "id": "sharepoint-toolpane-0",
+    "sha256": "52da444d6554ec9a7a796e539714d1ba6278b004d5892753c5e35c84725fb0b9"
+  },
+  {
+    "id": "php-archive-portal-0",
+    "sha256": "324514eee412d7eb1af1af8268d22e3cc487aba86b6cb2597de940f7bcb45711"
+  },
+  {
+    "id": "php-archive-portal-1",
+    "sha256": "d03b13f545bedb6a8767083ed718bcf5e1655db3af858dddb8af701f95e811b7"
+  },
+  {
+    "id": "php-archive-portal-2",
+    "sha256": "abc3569e52975c7818738d406d17b8fb734d92248782f4d66233d657568ff104"
+  },
+  {
+    "id": "php-archive-portal-3",
+    "sha256": "40ff0ff25719621fa09300da618bdcf717308e392ebcf3752eecabd583849919"
+  },
+  {
+    "id": "php-archive-portal-4",
+    "sha256": "e8fc5b5acfd7ec6291e4cda420bb6cafd716dc82db94e0945fd30ce800af0855"
+  },
+  {
+    "id": "php-archive-portal-5",
+    "sha256": "654a0e964c203f5e9b1c9a557b065a25c50214fbecba9670ced9c00ed84b15b7"
+  },
+  {
+    "id": "archive-FULL_RESEARCH_REPORT.md",
+    "source_sha256": "a039cab0d0d322463c18bf72e4c9c71f6f4fa6fdc97273e74029effb6cc7fbe4",
+    "source_name": "FULL_RESEARCH_REPORT.md"
+  },
+  {
+    "id": "archive-notable_findings.json",
+    "source_sha256": "c4d0a41b5b8956df66bb57f3ce38cfd2fdd255bf905c9561d5ca980ffd145908",
+    "source_name": "notable_findings.json"
+  },
+  {
+    "id": "archive-sample_manifest.csv",
+    "source_sha256": "e049ffc7efa12b1ea44f6f0772c004079681f2374b7040ffa58b957619c58be0",
+    "source_name": "sample_manifest.csv"
+  },
+  {
+    "id": "archive-weekly_metrics.json",
+    "source_sha256": "7153eec1e6fb121cad291f06707403f36eff8301551db8e5e61789a9e4b9d180",
+    "source_name": "weekly_metrics.json"
+  },
+  {
+    "id": "support-cve_request_structural_examples.json",
+    "source_sha256": "dc12ee8511122ec48e8b23ce7271d44825725588b72da522b13637cc889e68cc",
+    "source_name": "cve_request_structural_examples.json"
+  },
+  {
+    "id": "support-fragment-prefix-verification.json",
+    "source_sha256": "3e2402c9b1933be52acb3447e259269b212523f3493a4a398ebcf8d0860653cf",
+    "source_name": "fragment-prefix-verification.json"
+  },
+  {
+    "id": "support-gpon_dec11_attempt.json",
+    "source_sha256": "34ad0ba14403a14785a8b90cb698424aff7177c2df67fd2b9a53205c127a67ee",
+    "source_name": "gpon_dec11_attempt.json"
+  },
+  {
+    "id": "support-wifi_client_encoded_attempts.json",
+    "source_sha256": "385b815258adfd4635d0efe89afa3be576d185d35e6f9e36c0daa707cf6d25d5",
+    "source_name": "wifi_client_encoded_attempts.json"
+  },
+  {
+    "id": "support-windows-dll-static-comparison.json",
+    "source_sha256": "8c8526adc4088b4da72302675aa3b8e516ac1f01e3d8bce421a5c6bf6c02e6ed",
+    "source_name": "windows-dll-static-comparison.json"
+  },
+  {
+    "id": "support-workspace-a2a-assessment.json",
+    "source_sha256": "8db681c3a6fa79db10403c46ede7690969d42d4f77e47d94088754168e14f2dd",
+    "source_name": "workspace-a2a-assessment.json"
+  },
+  {
+    "id": "support-workspace-rpc-outcomes.json",
+    "source_sha256": "84a6530dc4e4258bca8361072325c0f6b8ab1ac1eebe641c334f78906fcf032f",
+    "source_name": "workspace-rpc-outcomes.json"
+  },
+  {
+    "id": "wifi-requests",
+    "source_sha256": "385b815258adfd4635d0efe89afa3be576d185d35e6f9e36c0daa707cf6d25d5",
+    "source_name": "wifi_client_encoded_attempts.json"
+  },
+  {
+    "id": "wifi-dec16-correction",
+    "source_sha256": "c52b8ee2a2334fcd49b1e5d6aec5c481e6faec8aa26e773db652c001bea64e62",
+    "source_name": "wifi-client-downloader-question-correction.json"
+  },
+  {
+    "id": "fragments",
+    "source_sha256": "3e2402c9b1933be52acb3447e259269b212523f3493a4a398ebcf8d0860653cf",
+    "source_name": "fragment-prefix-verification.json"
+  },
+  {
+    "id": "approved-workspace-claims",
+    "source_sha256": "40ef9abc3acfc3bad08b9a6447ad415d3a96924ea1f669eda809d94ce370fa88",
+    "source_name": "approved-archive.json"
+  },
+  {
+    "id": "corrected-sample-dispositions",
+    "source_sha256": "b18b1ba0af90c3d266c76869e93360bc74a1f3b8ae911775130bbfb7accbb4ef",
+    "source_name": "SAMPLE_DISPOSITIONS.csv"
+  },
+  {
+    "id": "system-architecture",
+    "source_sha256": "6a305f2715130382b22cf0ec770090b870ca7f850439c5178fecc6ea0b7d4190",
+    "source_name": "Public_Sensor_Analysis_Agent_Handoff.md"
+  },
+  {
+    "id": "system-containment",
+    "source_sha256": "6a305f2715130382b22cf0ec770090b870ca7f850439c5178fecc6ea0b7d4190",
+    "source_name": "Public_Sensor_Analysis_Agent_Handoff.md"
+  },
+  {
+    "id": "system-evidence",
+    "source_sha256": "e3f444ab043b6b49d74cccd0d26070365097384a4cfed57ab3c7a3d860c10caf",
+    "source_name": "README.md"
+  },
+  {
+    "id": "system-automation",
+    "source_sha256": "95caa5bbbb49f00912e3991f021abd1b322224dbadaf82a60845952d2a0cc7d2",
+    "source_name": "Daily_Runner_Immutable_Snapshot_2026-12-13.md"
+  },
+  {
+    "id": "system-detection",
+    "source_sha256": "a3b81831e59bc52d08c0d61b061dc10f04015cf9151e2e98aaa5c5c63f5f7210",
+    "source_name": "Live_Detection_By_Sensor_2026-12-23.md"
+  },
+  {
+    "id": "system-publishing",
+    "source_sha256": "0bde3d26bfde72263bca9c93788ef6a0e72c8684abffc0c48d0a4976fdeda5e8",
+    "source_name": "Public_Research_Site_And_Wazuh_2026-12-22.md"
+  }
+]

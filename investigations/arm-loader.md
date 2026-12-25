@@ -1,5 +1,9 @@
 # From one loader to ten CPU-matched binaries
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [Investigations index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 > An August 26 ARM sensor loader made eleven exact child requests. Ten unique complete ELFs started in matched lanes and produced 492 process-attributed network events.
 
 **Research question.** How much of a loader campaign can be established from exact retained requests and independently identified binaries?
@@ -45,3 +49,9 @@ The ten starts were contained experiments. Sink acceptance does not show attacke
 The source record is an investigation result, not a claim of current fleet readiness. No malware bytes or working attack chain accompanies this article.
 
 [Source hashes](../evidence/arm-loader-sources.json) · [Public investigation](https://research.sechive.ai/hall-of-fame/arm-loader/) · [All investigations](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Next: Different wrappers, convergent cargo](wannacry-cargo.md)
+<!-- repo-nav:end -->

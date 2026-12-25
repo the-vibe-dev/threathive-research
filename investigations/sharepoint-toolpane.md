@@ -1,5 +1,9 @@
 # A SharePoint-shaped fragment exposed a capture defect
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [Investigations index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 > The public sensor retained exactly 4,096 bytes of a request that declared 10,115. Offline decoding still exposed ToolPane serialization and an embedded MZ prefix.
 
 **Research question.** Was a short request a small payload, an interrupted transfer, or a collector bug?
@@ -45,3 +49,9 @@ The captured request remains incomplete; its structure matches ToolShell, but ex
 The source record is an investigation result, not a claim of current fleet readiness. No malware bytes or working attack chain accompanies this article.
 
 [Source hashes](../evidence/sharepoint-toolpane-sources.json) · [Public investigation](https://research.sechive.ai/hall-of-fame/sharepoint-toolpane/) · [All investigations](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: New hashes. Incomplete captures.](elf-fragments.md) · [Next: Protocol use is not AI identity](agent-workspace.md)
+<!-- repo-nav:end -->

@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="MCP tools, synthetic A2A tasks, and the evidence needed to distinguish visitors from controls."><meta name="theme-color" content="#17313d"><title>Protocol use is observable; AI identity is not · ThreatHive Research</title><link rel="icon" href="/threathive-research/assets/thumb.png"><link rel="stylesheet" href="/threathive-research/assets/site.css"><script src="/threathive-research/assets/site.js" defer></script></head><body class="article-bg" data-item-name="results"><a class="skip" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"></div><header class="header"><div class="header-inner"><a class="brand" href="/threathive-research/"><img src="/threathive-research/assets/thumb.png" alt="" width="44" height="44"><span><b>THREATHIVE</b><small>Research</small></span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Primary"><a href="/threathive-research/">Overview</a><a href="/threathive-research/investigations/" aria-current="page">Investigations</a><a href="/threathive-research/system/">System</a><a href="/threathive-research/samples/">Samples</a></nav><a class="external" href="https://research.sechive.ai/">Live research <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></header><main id="main"><div class="article-shell"><div class="article-heading"><nav class="breadcrumbs" aria-label="Breadcrumb"><a class="" href="/threathive-research/">Home</a><span>/</span><a class="" href="/threathive-research/investigations/">Investigations</a></nav><h1>Protocol use is observable; AI identity is not</h1><p class="lead">MCP tools, synthetic A2A tasks, and the evidence needed to distinguish visitors from controls.</p><div class="article-meta"><span>AI research</span><span>3 min read</span><span>Reviewed Dec 25, 2026</span></div></div><div class="reading-layout"><aside class="side-nav" aria-label="Related reading"><strong>Investigations</strong><a href="/threathive-research/investigations/arm-loader/">One loader. Ten binaries.</a><a href="/threathive-research/investigations/wannacry-cargo/">Different wrappers, convergent cargo</a><a href="/threathive-research/investigations/php-archive-portal/">Three archives. One PHP payload.</a><a href="/threathive-research/investigations/ssh-propagation/">After the scanner found a local success</a><a href="/threathive-research/investigations/wifi-loader/">A downloader hidden in a Wi-Fi setting</a><a href="/threathive-research/investigations/elf-fragments/">New hashes. Incomplete captures.</a><a href="/threathive-research/investigations/sharepoint-toolpane/">When a short read changed the lab</a><a href="/threathive-research/investigations/agent-workspace/" aria-current="page">Protocol use is not AI identity</a></aside><div><details class="mobile-contents"><summary>On this page</summary><a href="#research-question">Research question</a><a href="#results-in-the-reviewed-window">Results in the reviewed window</a><a href="#method-and-provenance">Method and provenance</a><a href="#implications-for-detection-engineering">Implications for detection engineering</a><a href="#conclusion">Conclusion</a><a href="#do-not-collapse-the-denominators">Do not collapse the denominators</a></details><article class="prose"><h2 id="research-question">Research question</h2>
+<p>Can a synthetic workspace distinguish simple discovery from tool use and completed interactions without assuming that every client is an AI agent?</p>
+<p>The reviewed November 29–December 13 handoff records MCP tool requests, A2A-style messages, synthetic task responses and public-board contributions. These are distinct observation classes. A method name, user agent or client-supplied identity is not an authenticated statement about who generated a request.</p>
+<h2 id="results-in-the-reviewed-window">Results in the reviewed window</h2>
+<p>The workspace logged 63 MCP tool-call requests; 41 joined to independent Site B natural-origin records. Natural-origin here describes the capture/validation classification, not verified human or AI identity. Responses included successful results, tool errors and JSON-RPC errors, so the request count cannot be called a successful-task count.</p>
+<p>Ten message/send requests sent to the MCP route received JSON-RPC errors. This negative result is evidence about protocol/endpoint mismatch. Separate A2A requests received five completed synthetic task responses involving simple liveness or arithmetic probes. A synthetic service outcome does not demonstrate autonomous investigation or coordination.</p>
+<p>Ten board POST events were retained: five had independent local-validation receipts and five lacked a matching origin receipt in the export. No natural visitor board contribution was independently confirmed in that window. Visible activity is therefore not sufficient to claim external engagement.</p>
+<h2 id="method-and-provenance">Method and provenance</h2>
+<p>The origin review joins workspace events to independently retained Site B captures and collector-issued validation receipts. Response hashes support result classification. Issued-marker lineage can establish response-dependent follow-through only when the later use matches the actual prior issuance; a public handle is not a private coordination marker.</p>
+<p>The reviewed handoff provides the bounded counts above. Current workspace health and newer cumulative exports cannot silently replace its denominator. Unmatched origins, private-submission coverage and missing joins remain gaps; this portfolio makes no new private-submission count claim.</p>
+<h2 id="implications-for-detection-engineering">Implications for detection engineering</h2>
+<p>Separate discovery, attempted tool use, response class and task completion. Preserve independently known controls. Evaluate how often a scripted client could produce the same signal before treating it as model-specific. The platform's newer game and arena surfaces extend collection capability, but their availability does not validate natural AI identity.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The case establishes protocol interactions and synthetic service outcomes. Model identity, coordinated swarms and natural board participation remain unproven. These limits are part of the research result.</p>
+<p><a href="/threathive-research/evidence/workspace-claims.json">Reviewed claims</a> · <a href="https://research.sechive.ai/ai/">Public AI research</a></p>
+<h2 id="do-not-collapse-the-denominators">Do not collapse the denominators</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table, scroll horizontally on small screens"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Unit</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP tool requests</td>
+<td>Requests</td>
+<td>Includes error responses</td>
+</tr>
+<tr>
+<td>Independently joined origins</td>
+<td>Capture joins</td>
+<td>Not authenticated AI identities</td>
+</tr>
+<tr>
+<td>Completed synthetic tasks</td>
+<td>Service responses</td>
+<td>Not verified autonomous accomplishments</td>
+</tr>
+<tr>
+<td>Board POST events</td>
+<td>Submission events</td>
+<td>Not confirmed independent contributors</td>
+</tr>
+</tbody>
+</table></div>
+<p>A funnel is meaningful only when stages can be joined to the same population and reporting window. Adding interactions from different workspace profiles or later cumulative exports would obscure the question this experiment actually asked.</p>
+<p>The observations support improving instrumentation: independently retained controls, explicit error classes, immutable export identities and marker-issuance links. They do not support a precision estimate for detecting natural AI agents. That would require independent identity ground truth, which these public interactions do not provide.</p><nav class="pager" aria-label="Continue reading"><a class="" href="/threathive-research/investigations/sharepoint-toolpane/"><small>Previous</small>When a short read changed the lab</a><a class="" href="/threathive-research/investigations/"><small>Next</small>Back to investigations</a></nav></article></div><aside class="toc"><strong>On this page</strong><nav aria-label="On this page"><a href="#research-question">Research question</a><a href="#results-in-the-reviewed-window">Results in the reviewed window</a><a href="#method-and-provenance">Method and provenance</a><a href="#implications-for-detection-engineering">Implications for detection engineering</a><a href="#conclusion">Conclusion</a><a href="#do-not-collapse-the-denominators">Do not collapse the denominators</a></nav></aside></div></div></main><footer class="footer"><div class="container footer-inner"><span><strong>ThreatHive</strong> · Evidence first. Claims bounded.</span><div><a class="" href="/threathive-research/methodology/">Methodology</a><a class="" href="/threathive-research/examples/">Code examples</a><a class="" href="/threathive-research/about/">About</a><a href="https://github.com/the-vibe-dev/threathive-research">GitHub</a></div></div></footer></body></html>

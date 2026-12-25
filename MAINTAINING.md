@@ -15,3 +15,7 @@ A [reviewed patch](integration/public-site-backlink.patch) and [rollout note](in
 ## Source and review policy
 
 Historical sources can support narrow statements even when the wider case store has unresolved references. If a featured claim loses its independently verified basis, remove or qualify that claim; do not silently inherit a newer case conclusion. Routine evidence refreshes must never execute samples or contact indicator destinations.
+
+## GitHub Pages edition
+
+Update the source Markdown and `site/` design files, rebuild with `python3 tools/build_site.py`, then run the full tests and refresh the manifest. Commit the generated `docs/` output with its source changes. [Build and publishing instructions](site/README.md) describe the publication allowlist and project-path configuration.

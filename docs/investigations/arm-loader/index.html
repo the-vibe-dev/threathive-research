@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An August 26 ARM sensor loader made eleven exact child requests. Ten unique complete ELFs started in matched lanes and produced 492 process-attributed network events."><meta name="theme-color" content="#17313d"><title>From one loader to ten CPU-matched binaries · ThreatHive Research</title><link rel="icon" href="/threathive-research/assets/thumb.png"><link rel="stylesheet" href="/threathive-research/assets/site.css"><script src="/threathive-research/assets/site.js" defer></script></head><body class="article-bg" data-item-name="results"><a class="skip" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"></div><header class="header"><div class="header-inner"><a class="brand" href="/threathive-research/"><img src="/threathive-research/assets/thumb.png" alt="" width="44" height="44"><span><b>THREATHIVE</b><small>Research</small></span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Primary"><a href="/threathive-research/">Overview</a><a href="/threathive-research/investigations/" aria-current="page">Investigations</a><a href="/threathive-research/system/">System</a><a href="/threathive-research/samples/">Samples</a></nav><a class="external" href="https://research.sechive.ai/">Live research <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></header><main id="main"><div class="article-shell"><div class="article-heading"><nav class="breadcrumbs" aria-label="Breadcrumb"><a class="" href="/threathive-research/">Home</a><span>/</span><a class="" href="/threathive-research/investigations/">Investigations</a></nav><h1>From one loader to ten <span class="nowrap">CPU-matched</span> binaries</h1><p class="lead">An August 26 ARM sensor loader made eleven exact child requests. Ten unique complete ELFs started in matched lanes and produced 492 process-attributed network events.</p><div class="article-meta"><span>Malware</span><span>3 min read</span><span>Reviewed Dec 25, 2026</span></div></div><div class="reading-layout"><aside class="side-nav" aria-label="Related reading"><strong>Investigations</strong><a href="/threathive-research/investigations/arm-loader/" aria-current="page">One loader. Ten binaries.</a><a href="/threathive-research/investigations/wannacry-cargo/">Different wrappers, convergent cargo</a><a href="/threathive-research/investigations/php-archive-portal/">Three archives. One PHP payload.</a><a href="/threathive-research/investigations/ssh-propagation/">After the scanner found a local success</a><a href="/threathive-research/investigations/wifi-loader/">A downloader hidden in a Wi-Fi setting</a><a href="/threathive-research/investigations/elf-fragments/">New hashes. Incomplete captures.</a><a href="/threathive-research/investigations/sharepoint-toolpane/">When a short read changed the lab</a><a href="/threathive-research/investigations/agent-workspace/">Protocol use is not AI identity</a></aside><div><details class="mobile-contents"><summary>On this page</summary><a href="#research-question">Research question</a><a href="#method-and-retained-findings">Method and retained findings</a><a href="#what-changed-our-understanding">What changed our understanding</a><a href="#defensive-use">Defensive use</a><a href="#read-the-counts-as-an-evidence-chain">Read the counts as an evidence chain</a><a href="#conclusion-and-limits">Conclusion and limits</a></details><article class="prose"><h2 id="research-question">Research question</h2>
+<p>How much of a loader campaign can be established from exact retained requests and independently identified binaries?</p>
+<aside class="evidence-callout"><strong>Evidence scope.</strong> Historical capture and follow-up dates are retained below. Portfolio review: December 25, 2026. This article does not assert a new capture or a new execution.</aside>
+<h2 id="method-and-retained-findings">Method and retained findings</h2>
+<h3 id="week-9-loader-campaigns-and-august-26-correction">Week 9 loader campaigns and August 26 correction</h3>
+<p>The strongest loader campaign is sourced to the August 26 ARM public-sensor analysis, not the August 14-20 weekly compilation. Sensor session <code>940df67c9b29</code> exposed an exact loader URL. ThreatHive reacquired the loader, hashed it as <code>e9b59b20c87c0572ae8b4ff8a6a8fef8d5b56620d6ecb035f9abe19934da23f6</code>, and parsed it without execution.</p>
+<p>Eleven exact child requests yielded ten unique, authenticated, structurally valid complete ELFs. All ten started in architecture-matched lanes. The set covered ARM32, x86, MIPS big/little endian, PowerPC and x86-64. Filenames did not always reliably describe ELF identity. Started processes retained 492 process-attributed socket events and nineteen distinct endpoint selections, concentrated on TCP/3478 and TCP/19302. Sink acceptance is contained network behavior, not attacker-side success.</p>
+<p>A separate Site A exact-request campaign on the same date yielded nine requests and nine unique objects, with seven application starts in its final campaign state. The two campaigns remain separate.</p>
+<h2 id="what-changed-our-understanding">What changed our understanding</h2>
+<p>The engineering lesson is architecture routing. A filename is an operator-selected label; the executable header and the chosen execution lane determine whether a test is meaningful. Deduplication also matters: eleven requests did not mean eleven unique payloads.</p>
+<h2 id="defensive-use">Defensive use</h2>
+<p>Keep delivery observations, unique artifacts and successful process starts as separate counters. A detection can describe an architecture-selection pattern without claiming that every referenced child was delivered to a real victim.</p>
+<h2 id="read-the-counts-as-an-evidence-chain">Read the counts as an evidence chain</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table, scroll horizontally on small screens"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Retained result</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Literal child requests</td>
+<td>11</td>
+<td>Request identities, not unique binaries</td>
+</tr>
+<tr>
+<td>Unique complete ELFs</td>
+<td>10</td>
+<td>Deduplicated byte identities</td>
+</tr>
+<tr>
+<td>Matched-lane starts</td>
+<td>10</td>
+<td>Application starts in contained experiments</td>
+</tr>
+<tr>
+<td>Process-attributed socket events</td>
+<td>492</td>
+<td>Runtime network attempts, not established C2</td>
+</tr>
+<tr>
+<td>Distinct endpoint selections</td>
+<td>19</td>
+<td>Experiment observations, not contacted public victims</td>
+</tr>
+</tbody>
+</table></div>
+<p>The independent Site A campaign in the source record must not be added to these counts as if it were part of the same loader. Its request inventory and final run state have their own scope. This separation is also why a figure should identify the originating campaign rather than simply display a total number of “samples analyzed.”</p>
+<p>A useful reproduction of the reasoning starts with artifact identity, then follows the request-to-child relation and architecture decision into the individual run. The public package provides the narrative and its hash-bound source; executable inputs and raw runtime traces remain private. Consequently, readers can inspect the claim boundary here but cannot independently rerun those historical experiments from this repository.</p>
+<h2 id="conclusion-and-limits">Conclusion and limits</h2>
+<p>The ten starts were contained experiments. Sink acceptance does not show attacker-side deployment success.</p>
+<p>The source record is an investigation result, not a claim of current fleet readiness. No malware bytes or working attack chain accompanies this article.</p>
+<p><a href="/threathive-research/evidence/arm-loader-sources.json">Source hashes</a> · <a href="https://research.sechive.ai/hall-of-fame/arm-loader/">Public investigation</a></p><nav class="pager" aria-label="Continue reading"><a class="" href="/threathive-research/investigations/"><small>Previous</small>Back to investigations</a><a class="" href="/threathive-research/investigations/wannacry-cargo/"><small>Next</small>Different wrappers, convergent cargo</a></nav></article></div><aside class="toc"><strong>On this page</strong><nav aria-label="On this page"><a href="#research-question">Research question</a><a href="#method-and-retained-findings">Method and retained findings</a><a href="#what-changed-our-understanding">What changed our understanding</a><a href="#defensive-use">Defensive use</a><a href="#read-the-counts-as-an-evidence-chain">Read the counts as an evidence chain</a><a href="#conclusion-and-limits">Conclusion and limits</a></nav></aside></div></div></main><footer class="footer"><div class="container footer-inner"><span><strong>ThreatHive</strong> · Evidence first. Claims bounded.</span><div><a class="" href="/threathive-research/methodology/">Methodology</a><a class="" href="/threathive-research/examples/">Code examples</a><a class="" href="/threathive-research/about/">About</a><a href="https://github.com/the-vibe-dev/threathive-research">GitHub</a></div></div></footer></body></html>

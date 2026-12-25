@@ -1,5 +1,9 @@
 # A downloader hidden in a Wi-Fi setting
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [Investigations index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 ## A configuration field became an evidence lead
 
 The November 29–December 13 archive retained four complete ARM-sensor request bodies whose MAC-address field contained encoded command material. Offline interpretation identified a common architecture-selection template across different dates and observed sources. The interesting relationship is a shared instruction template, not proof of a shared operator.
@@ -40,3 +44,9 @@ This ladder is intentionally asymmetric: strong evidence at an earlier stage can
 The December 16 correction is included as a separate public-safe extract with its own source digest. It preserves both the increased request count and the still-open downloader question. The source records are cited rather than reproducing the encoded command or a ready-to-run retrieval sequence.
 
 [All investigations](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: After the scanner found a local success](ssh-propagation.md) · [Next: New hashes. Incomplete captures.](elf-fragments.md)
+<!-- repo-nav:end -->

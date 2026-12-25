@@ -1,5 +1,9 @@
 # Case memory and detection engineering
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [System index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 The case engine carries relationships, questions and evidence limits across collection windows. An exact identity or byte relationship can reopen research; it does not automatically establish a malware family or operator. Required unanswered questions remain visible after an execution completes.
 
 Site A combines community Suricata signatures with reviewed local rules. Site B records versioned web-request traits. Windows contributes native host telemetry and IIS request candidates. ARM contributes device-request and decoy-session observations. Each path has its own interpretation limits.
@@ -11,3 +15,9 @@ A detector's evidence should include what matched, what did not match, the exact
 The retained December 21 case validation report contains 178 missing/mismatched-reference errors. The selected articles are checked against independently retained source packages. This scoped verification does not repair or certify the full case store.
 
 [Source identity](../evidence/system-detection.json) · [System index](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: Automation & reliability](automation.md) · [Next: Publishing & AI research](publishing.md)
+<!-- repo-nav:end -->

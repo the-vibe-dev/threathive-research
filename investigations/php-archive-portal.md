@@ -1,5 +1,9 @@
 # Three archive names, one PHP payload
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [Investigations index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 > Three complete November 13 and 20 multipart uploads carried differently named ZIPs with the same 23,667-byte PHP member. Five offline decode layers yielded 37,195 bytes of PHP source. A later contained callback led to a Bengali-language password form; a unique canary URL was echoed but no fetch appeared in the checked Site B log.
 
 **Research question.** Did repeated uploads install a webshell, and what did the later callback actually establish?
@@ -57,3 +61,9 @@ Public upload responses said file import was unavailable. The PHP execution and 
 The source record is an investigation result, not a claim of current fleet readiness. No malware bytes or working attack chain accompanies this article.
 
 [Source hashes](../evidence/php-archive-portal-sources.json) · [Public investigation](https://research.sechive.ai/hall-of-fame/php-archive-portal/) · [All investigations](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: Different wrappers, convergent cargo](wannacry-cargo.md) · [Next: After the scanner found a local success](ssh-propagation.md)
+<!-- repo-nav:end -->

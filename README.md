@@ -8,7 +8,15 @@ ThreatHive is my honeynet collection and malware research platform. I built it t
 
 This repository is the curated research and engineering companion to the [public research site](https://research.sechive.ai/). It contains eight investigations, six system chapters, a reviewed artifact catalog, sanitized evidence, and small offline code examples. It is a portfolio edition, not a turnkey lab installer.
 
-**[Explore investigations](investigations/README.md) · [System design](system/README.md) · [Sample catalog](samples/README.md) · [Live site](https://research.sechive.ai/live/)**
+**[Website build and preview](site/README.md) · [Explore investigations](investigations/README.md) · [System design](system/README.md) · [Sample catalog](samples/README.md) · [Live site](https://research.sechive.ai/live/)**
+
+## A clearer way to explore
+
+The new reading site adds investigation search, topic filters, chapter navigation, article contents and a searchable artifact catalog.
+
+![Redesigned investigation library](assets/pages-library.png)
+
+[Build and publishing details](site/README.md) · [Phone reading view](assets/pages-article-mobile.png)
 
 ## Start with three stories
 
@@ -43,11 +51,12 @@ The historical case audit has unresolved references. Each featured historical ar
 ## Run the offline examples
 
 ```sh
+pip install -r site/requirements.txt
 python3 -m unittest discover -s tests -v
 python3 tools/validate.py
 ```
 
-Python 3.11+ is sufficient; no credentials, external services or malware are required. The [examples](examples/README.md) demonstrate conservative eligibility, ordered finalization and allowlisted evidence projection. They are teaching adaptations, not production deployment controls.
+Python 3.11+ is sufficient for the offline examples. Site builds and the full test suite also use the pinned Markdown dependency in `site/requirements.txt`. No credentials or malware are required for local checks. The [examples](examples/README.md) demonstrate conservative eligibility, ordered finalization and allowlisted evidence projection. They are teaching adaptations, not production deployment controls.
 
 ## Project and reuse
 
@@ -55,4 +64,4 @@ By **Charles Vosburgh** · [GitHub](https://github.com/the-vibe-dev)
 
 [Credits and license](NOTICE.md) · [Publication method](MAINTAINING.md) · [LinkedIn launch draft](launch/linkedin.md)
 
-This review edition is intended to remain private until its owner approves public release. No malware downloads or operational secrets are included.
+The source repository remains private for review. A curated GitHub Pages reading site is built under `docs/`; publication availability is recorded in [Pages status](site/deployment.json). No malware downloads or operational secrets are included.

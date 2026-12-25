@@ -1,0 +1,175 @@
+{
+  "provenance": {
+    "source_archive": "ThreatHive_Nov10-20_Corrected_Evidence_Handoff_20261122.zip",
+    "archive_sha256": "15f75cf04f2aace62323c6edf0ebfea58f2a857bb3c24ba44cd6c58efcb8608f",
+    "source_report": "sppb-public-evidence.json",
+    "source_member_sha256": "d03b13f545bedb6a8767083ed718bcf5e1655db3af858dddb8af701f95e811b7"
+  },
+  "extract": {
+    "observations": [
+      {
+        "capture_sha256": "72a8b0d9dc92f742a619ef52778c994b37bdedeae12f74121746a6ff6378e249",
+        "capture_size": 18980,
+        "captured_at_utc": "2026-11-13T16:44:20Z",
+        "http_start_line": "POST /index.php?option=com_sppagebuilder&task=asset.uploadCustomIcon HTTP/1.1",
+        "content_length": "Content-Length: 18402",
+        "archive_members": [
+          {
+            "name": "selection.json",
+            "size": 174,
+            "sha256": "7755fcdba6879fcacba56af512f5fb29c848b45cc7b550aad0eebb46cdc2c4ce"
+          },
+          {
+            "name": "style.css",
+            "size": 27,
+            "sha256": "e8d3e50e51c694825e0246fd0be8c42f07d617dc8ca86065ae9015c7e8f21b64"
+          },
+          {
+            "name": "fonts/BDKR28_<random>.ttf",
+            "size": 4,
+            "sha256": "f054427aa311df804f5298e3911991f7464328ddb369fde645160a2c0e11203c"
+          },
+          {
+            "name": "fonts/.htaccess",
+            "size": 37,
+            "sha256": "a9e11cda991e50a15be6336303afa3e7494e9de6d96fb96004cd79455411247c"
+          },
+          {
+            "name": "fonts/<random>.PHP",
+            "size": 23667,
+            "sha256": "2725317140932dc2ab83e12c73aaee96c42b2fd09bb8190f493a56670a0422d0"
+          }
+        ],
+        "journal": {
+          "capture_reason": "HTTP_DECLARED_LENGTH_MATCHED",
+          "capture_state": "COMPLETE",
+          "observation_id": "bfdc699f63714621877f78b35b074464",
+          "response_profile": "ISOLATED_PHP_BACKEND_RESPONSE"
+        },
+        "response": {
+          "http_status_line": "HTTP/1.1 200 OK",
+          "original_sha256": "5c19ba3fbfa0e8299e2b1dd753fbb8e20cb7403bc5bca4bb41531a9c4d94696b",
+          "original_size": 678,
+          "decoded_body_sha256": "e411bbfae6e20f82bc2915b64f1fb05b38705f28f1f332882c946769dccd379a",
+          "body_finding": "File import is temporarily unavailable."
+        }
+      },
+      {
+        "capture_sha256": "75a21052c40514058f62a62c34b01bc24c09f8b01b54083f074f85e8bd79de07",
+        "capture_size": 18980,
+        "captured_at_utc": "2026-11-20T00:00:05Z",
+        "http_start_line": "POST /index.php?option=com_sppagebuilder&task=asset.uploadCustomIcon HTTP/1.1",
+        "content_length": "Content-Length: 18402",
+        "archive_members": [
+          {
+            "name": "selection.json",
+            "size": 174,
+            "sha256": "2e32940343c5c52c807d0af3aa5d6a119e0247107b57026fe53f3f916dfdf22a"
+          },
+          {
+            "name": "style.css",
+            "size": 27,
+            "sha256": "e8d3e50e51c694825e0246fd0be8c42f07d617dc8ca86065ae9015c7e8f21b64"
+          },
+          {
+            "name": "fonts/BDKR28_<random>.ttf",
+            "size": 4,
+            "sha256": "f054427aa311df804f5298e3911991f7464328ddb369fde645160a2c0e11203c"
+          },
+          {
+            "name": "fonts/.htaccess",
+            "size": 37,
+            "sha256": "a9e11cda991e50a15be6336303afa3e7494e9de6d96fb96004cd79455411247c"
+          },
+          {
+            "name": "fonts/<random>.PHP",
+            "size": 23667,
+            "sha256": "2725317140932dc2ab83e12c73aaee96c42b2fd09bb8190f493a56670a0422d0"
+          }
+        ],
+        "journal": {
+          "capture_reason": "HTTP_DECLARED_LENGTH_MATCHED",
+          "capture_state": "COMPLETE",
+          "observation_id": "30d746b89c9a41fc93e489971b9ffa78",
+          "response_profile": "ISOLATED_PHP_BACKEND_RESPONSE"
+        },
+        "response": {
+          "http_status_line": "HTTP/1.1 200 OK",
+          "original_sha256": "346693643f9091c819686eb2a9a346f56890f5e641ec790164402cd6578b3e07",
+          "original_size": 678,
+          "decoded_body_sha256": "e411bbfae6e20f82bc2915b64f1fb05b38705f28f1f332882c946769dccd379a",
+          "body_finding": "File import is temporarily unavailable."
+        }
+      },
+      {
+        "capture_sha256": "839b79eeb416d42be6bc909945c4240226994be33d25159341f8da7a9c45a9fd",
+        "capture_size": 18980,
+        "captured_at_utc": "2026-11-20T20:52:26Z",
+        "http_start_line": "POST /index.php?option=com_sppagebuilder&task=asset.uploadCustomIcon HTTP/1.1",
+        "content_length": "Content-Length: 18402",
+        "archive_members": [
+          {
+            "name": "selection.json",
+            "size": 174,
+            "sha256": "ba521d618c468c5581fc727fd288136a31d34ce9db3bf5948aa2ad19ac1558fe"
+          },
+          {
+            "name": "style.css",
+            "size": 27,
+            "sha256": "e8d3e50e51c694825e0246fd0be8c42f07d617dc8ca86065ae9015c7e8f21b64"
+          },
+          {
+            "name": "fonts/BDKR28_<random>.ttf",
+            "size": 4,
+            "sha256": "f054427aa311df804f5298e3911991f7464328ddb369fde645160a2c0e11203c"
+          },
+          {
+            "name": "fonts/.htaccess",
+            "size": 37,
+            "sha256": "a9e11cda991e50a15be6336303afa3e7494e9de6d96fb96004cd79455411247c"
+          },
+          {
+            "name": "fonts/<random>.PHP",
+            "size": 23667,
+            "sha256": "2725317140932dc2ab83e12c73aaee96c42b2fd09bb8190f493a56670a0422d0"
+          }
+        ],
+        "journal": {
+          "capture_reason": "HTTP_DECLARED_LENGTH_MATCHED",
+          "capture_state": "COMPLETE",
+          "observation_id": "f87f533dfb8047a0aa882aeb03d76761",
+          "response_profile": "ISOLATED_PHP_BACKEND_RESPONSE"
+        },
+        "response": {
+          "http_status_line": "HTTP/1.1 200 OK",
+          "original_sha256": "ae1ff35b376cd2416f10621518462df2376e3c836b0bd89e472081cef7ef975d",
+          "original_size": 678,
+          "decoded_body_sha256": "e411bbfae6e20f82bc2915b64f1fb05b38705f28f1f332882c946769dccd379a",
+          "body_finding": "File import is temporarily unavailable."
+        }
+      }
+    ],
+    "offline_decode": {
+      "member_sha256": "2725317140932dc2ab83e12c73aaee96c42b2fd09bb8190f493a56670a0422d0",
+      "member_size": 23667,
+      "layer_sha256": [
+        "5ec11558565b6e4c0ff257e50307d53a80d47cd9eeb36e08ab8e41e0e2d58e0b",
+        "d5d892fc8e32aceb81d1be0812230dc3ec3407116306748e991e2adbcebec709",
+        "a13bf261dfc8ad4ac309157e502ac266833c4fdf4cb6c06bb1c599e40354f4e8",
+        "4256597c8c242b1c5be0d21e1161e3c23ba1c8a243d3e67a88c794a9cf43531a",
+        "453d6e1676ab50ed0418aa9745ab35854c60c896f8f9e2fb50493ffe173fe039"
+      ],
+      "final_decoded_size": 37195,
+      "static_capabilities": [
+        "file-manager",
+        "command-execution functions",
+        "phpinfo",
+        "callback URL"
+      ],
+      "callback_url_defanged": "hxxps://bdkar[.]top/filee/php/api.php",
+      "execution_observed": false,
+      "callback_url_static_decode_method": "Literal Base64 assigned to $_u in final PHP layer, decoded offline; no HTTP request to that URL was observed.",
+      "htaccess_directive": "AddType application/x-httpd-php .PHP"
+    }
+  }
+}

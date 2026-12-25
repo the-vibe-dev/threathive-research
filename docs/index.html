@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ThreatHive: evidence-led investigations, isolated malware analysis and the engineering behind the research."><meta name="theme-color" content="#17313d"><title>Evidence-led malware research · ThreatHive Research</title><link rel="icon" href="/threathive-research/assets/thumb.png"><link rel="stylesheet" href="/threathive-research/assets/site.css"><script src="/threathive-research/assets/site.js" defer></script></head><body class="" data-item-name="results"><a class="skip" href="#main">Skip to content</a><header class="header"><div class="header-inner"><a class="brand" href="/threathive-research/"><img src="/threathive-research/assets/thumb.png" alt="" width="44" height="44"><span><b>THREATHIVE</b><small>Research</small></span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Primary"><a href="/threathive-research/" aria-current="page">Overview</a><a href="/threathive-research/investigations/">Investigations</a><a href="/threathive-research/system/">System</a><a href="/threathive-research/samples/">Samples</a></nav><a class="external" href="https://research.sechive.ai/">Live research <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></header><main id="main"><div class="container"><section class="hero"><div><h1>The internet knocked.<br>We kept the evidence.</h1><p>A research portfolio connecting public observations to isolated malware analysis, engineering decisions, and findings you can inspect.</p><div class="actions"><a class="button" href="/threathive-research/investigations/">Explore investigations <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="/threathive-research/system/">Meet the system</a></div></div><div class="hero-media"><img src="/threathive-research/assets/architecture.svg" alt="Public sources flow through isolated collection, verified evidence, approved analysis and reviewed publication" width="900" height="535"></div></section><div class="stats"><div><b>8</b><span>investigations</span></div><div><b>6</b><span>system chapters</span></div><div><b>24</b><span>reviewed artifact identities</span></div></div><section class="section"><div class="section-heading"><h2>Start with the evidence.</h2><a class="text-link" href="/threathive-research/investigations/">View all investigations <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><section class="feature"><div><h2>One loader. Ten binaries.</h2><p>Eleven exact child requests yielded ten unique, complete ELFs. Architecture-matched experiments established contained starts, with explicit limits on what those observations prove.</p><a class="text-link" href="/threathive-research/investigations/arm-loader/">Read the investigation <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="chain" aria-label="Historical ARM loader evidence chain"><div><strong>11</strong><span>exact child requests</span></div><div><strong>10</strong><span>unique, complete ELFs</span></div><div><strong>10</strong><span>contained application starts</span></div></div></section><a class="entry" data-item data-category="Web attacks" data-search-text="three archives. one php payload. changing zip names, an identical php member, and a callback that did not prove a remote fetch. # three archive names, one php payload
+
+
+
+&gt; three complete november 13 and 20 multipart uploads carried differently named zips with the same 23,667-byte php member. five offline decode layers yielded 37,195 bytes of php source. a later contained callback led to a bengali-language password form; a unique canary url was echoed but no fetch appeared in the checked site b log.
+
+**research question.** did repeated uploads install a webshell, and what did the later callback actually establish?
+
+**evidence scope.** historical capture and follow-up dates are retained below. portfolio review: december 25, 2026. this article does not assert a new capture or a new execution.
+
+## method and retained findings
+
+## 1. repeated archive upload with obfuscated php member
+
+site b recorded three complete 18,980-byte multipart posts from `103[.]59[.]160[.]82` to `/index.php?option=com_sppagebuilder&amp;task=asset.uploadcustomicon`: 13 november 16:44:20, 20 november 00:00:05, and 20 november 20:52:26 utc. the request hashes are `72a8b0d9dc92f742a619ef52778c994b37bdedeae12f74121746a6ff6378e249`, `75a21052c40514058f62a62c34b01bc24c09f8b01b54083f074f85e8bd79de07`, and `839b79eeb416d42be6bc909945c4240226994be33d25159341f8da7a9c45a9fd`. all have `http_declared_length_matched` capture state.
+
+offline zip parsing found five entries per request: `selection.json`, `style.css`, a four-byte `.ttf` decoy, `fonts/.htaccess`, and a 23,667-byte `.php` file. the random-looking filenames differed, but the php member was identical in all three: sha-256 `2725317140932dc2ab83e12c73aaee96c42b2fd09bb8190f493a56670a0422d0`. the `.htaccess` member requested php handling for the uppercase extension. safe offline decoding of reversed base64 and deflate layers yielded a 37,195-byte php source layer, sha-256 `453d6e1676ab50ed0418aa9745ab35854c60c896f8f9e2fb50493ffe173fe039`. its static functions include file management and command execution; it references `hxxps://bdkar[.]top/filee/php/api.php`. the payload self-label is “wso bypass bdkr28”; this is not actor attribution.
+
+the three client responses were http 200 and gzip encoded. all decompressed to a page saying “file import is temporarily unavailable.” this supports upload attempts carrying code, not installation, webshell execution, or callback. the route is sp page builder-style; an exact product version or cve is not established. case-2026-0026 preserves the claims and original evidence locators. `analysis_handoff/supporting/sppb-public-evidence.json` provides request, archive-member, decode-layer, and response hashes without executable source.
+
+## observed result
+
+the signed, bounded gather job `d7f72bac-93f2-44e7-8116-b805fccb0b02` sent the modified body to the exact observed callback endpoint `hxxps://bdkar[.]top/filee/php/api.php`. its retained manifest records http 200, a complete chunked response, 1,359 response bytes and sha-256 `b64d1d37381cbb329ccbb8870379b0c314062595215f0ef9e32ba91447899bb6`. the html echoed the supplied public canary url as form data and displayed a password field. the response did not demonstrate a server-side fetch.
+
+offline html parsing found a post form with a `password` input and submit input, and no form action or external script source. this is consistent with a form echo. it does not reveal the server&#x27;s authentication logic or prove when it might use the submitted url.
+
+at the 21:22 utc check, the site b domain-lure event log contained **zero** entries with this unique `cvh` token. thus no remote visit to the canary was observed within that checked log window. this is a bounded negative observation, not a prediction about later attacker behavior. no password was supplied and no follow-on endpoint was guessed.
+
+a second fixed-string check at 21:34 utc also returned zero matching events.
+a third check at 21:57 utc still returned zero matching events.
+the final structured check at 21:59 utc likewise returned zero and is preserved
+as `canary-observation.json` and an append-only `case-2026-0026` observation.
+
+### callback interface review — 2026-11-21 utc
+
+one analyst follow-up **get** used the exact path previously emitted by the contained php member: `hxxps://bdkar[.]top/filee/php/api.php`. the signed gather job used the existing vpn acquisition lane, a 65,536-byte response cap, and zero redirects. this get was analyst follow-up, not traffic originally sent by the malware. no password was submitted or guessed.
+
+| evidence | method | status | bytes | sha-256 |
+|---|---|---:|---:|---|
+| `registration-response.html` | malware callback post, normalized replay | 200 | 1326 | `57e7400adea7c6bb65152ca3996c7580672b94ff99c6622cb77816488d1d4a42` |
+| `interface-get.html` | analyst follow-up get, exact observed path | 200 | 1529 | `654a0e964c203f5e9b1c9a557b065a25c50214fbecba9670ced9c00ed84b15b7` |
+
+both responses show a password form. only the post response includes the submitted synthetic `url` under “received data.” the get response includes a cloudflare analytics script; the local screenshot renderer blocked external requests. `*-offline.html` are **derived display copies** with remote script loading and form submission disabled. `offline-transformations.json` records their hashes. the raw html files above are byte-identical copies of the authenticated gather artifacts.
+
+`interface-get.png` and `registration-response.png` are 1280 × 900 offline browser screenshots. `interface-get-screenshot.json` records the network block used during rendering. opening the offline html is suitable for local review; inspect the raw html as evidence bytes.
+
+## what changed our understanding
+
+the changing zip names hid an identical php member. hashing at the request, archive-member and decoded-layer boundaries separated transport changes from payload identity. the server response and bounded canary observations prevented a successful-upload narrative from becoming a successful-execution claim.
+
+## defensive use
+
+review uploaded archive structure, handler overrides and unexpected executable members together. preserve the response body: http 200 alone is a poor outcome classifier. a negative canary result applies to its checked observation window.
+
+## conclusion and limits
+
+public upload responses said file import was unavailable. the php execution and callback were contained or analyst-stimulated follow-ups. the remote endpoint accepted and echoed a supplied url; it did not demonstrably fetch it, install a webshell, or execute code on a public target. bengali interface text does not establish operator location.
+
+the source record is an investigation result, not a claim of current fleet readiness. no malware bytes or working attack chain accompanies this article.
+
+[source hashes](../evidence/php-archive-portal-sources.json) · [public investigation](https://research.sechive.ai/hall-of-fame/php-archive-portal/) · [all investigations](readme.md)
+
+
+" href="/threathive-research/investigations/php-archive-portal/"><span class="number">02</span><div><h3>Three archives. One PHP payload.</h3><p>Changing ZIP names, an identical PHP member, and a callback that did not prove a remote fetch.</p><div class="meta"><span>Web attacks</span><span>5 min read</span></div></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="entry" data-item data-category="Web attacks" data-search-text="when a short read changed the lab a 4 kb capture led to a completeness-aware reader and a carefully bounded historical finding. # a sharepoint-shaped fragment exposed a capture defect
+
+
+
+&gt; the public sensor retained exactly 4,096 bytes of a request that declared 10,115. offline decoding still exposed toolpane serialization and an embedded mz prefix.
+
+**research question.** was a short request a small payload, an interrupted transfer, or a collector bug?
+
+**evidence scope.** historical capture and follow-up dates are retained below. portfolio review: december 25, 2026. this article does not assert a new capture or a new execution.
+
+## method and retained findings
+
+### week 13 sharepoint toolpane request
+
+two partial post captures targeted a sharepoint toolpane-style path. the larger retained object was exactly 4,096 bytes only because the tcp listener performed one `recv(4096)` and finalized the session; the http request declared content-length 10,115. the retained object contained a 352-byte header and 3,744 body bytes, leaving 6,371 declared body bytes unavailable.
+
+offline decoding exposed `msotlpn_dwp`, performancepoint/scorecard material, `exceldataset`, `compresseddatatable`, dataset/xmldiffgram, expandedwrapper, losformatter, objectdataprovider/deserialize and an embedded `mz` prefix. this strongly matches toolshell/cve-2025-53770 exploitation structure, but the missing bytes prevent a complete exploit object or execution claim.
+
+the listener was repaired to read until http completion or bounded limits. a 5,000-byte inert canary verified multi-read preservation. suricata syntax and one positive/benign negative pair passed; zeek, splunk and waf logic were also packaged.
+
+## what changed our understanding
+
+the fixed 4,096-byte cutoff led back to a single socket read. repairing the reader improved future evidence; it did not recover the missing bytes from the historical request. an inert multi-read canary tested the engineering correction without replaying an exploit.
+
+## defensive use
+
+detection validation and transport completeness must be separate. a recognizable request structure can support a candidate alert while the payload stays incomplete and static-only.
+
+## the length calculation
+
+| measurement | bytes |
+|---|---:|
+| entire retained request | 4,096 |
+| retained headers | 352 |
+| retained body | 3,744 |
+| declared body length | 10,115 |
+| missing declared body bytes | 6,371 |
+
+content-length describes the body, not the whole request. comparing 10,115 directly with the 4,096-byte capture would undercount the missing body bytes by the header length. the separate measurements make that accounting error visible.
+
+the repaired reader&#x27;s acceptance criteria included preserving more than one socket read and distinguishing completion from a timeout or configured cap. the historical request stays incomplete regardless of whether the new inert canary passes. this is a general lesson for research pipelines: repair evidence validates the corrected implementation, while original-capture evidence describes what was actually available to the analyst.
+
+## conclusion and limits
+
+the captured request remains incomplete; its structure matches toolshell, but execution and a full payload are unproven.
+
+the source record is an investigation result, not a claim of current fleet readiness. no malware bytes or working attack chain accompanies this article.
+
+[source hashes](../evidence/sharepoint-toolpane-sources.json) · [public investigation](https://research.sechive.ai/hall-of-fame/sharepoint-toolpane/) · [all investigations](readme.md)
+
+
+" href="/threathive-research/investigations/sharepoint-toolpane/"><span class="number">03</span><div><h3>When a short read changed the lab</h3><p>A 4 KB capture led to a completeness-aware reader and a carefully bounded historical finding.</p><div class="meta"><span>Web attacks</span><span>3 min read</span></div></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section><section class="band"><div><h2>Understand the system behind the findings.</h2><p>Six chapters on collection, containment, evidence and engineering.</p></div><a class="text-link" href="/threathive-research/system/">Explore system design <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section><section class="section"><div class="section-heading"><h2>A research practice you can inspect.</h2></div><p class="lead">Hash-bound sources. Complete and incomplete captures kept distinct. Controlled experiments labeled. Negative results preserved.</p><div class="subnav"><a class="" href="/threathive-research/methodology/">How to read the findings <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="" href="/threathive-research/samples/">Browse sample identities <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="" href="/threathive-research/gallery/">See the public interface <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></section></div></main><footer class="footer"><div class="container footer-inner"><span><strong>ThreatHive</strong> · Evidence first. Claims bounded.</span><div><a class="" href="/threathive-research/methodology/">Methodology</a><a class="" href="/threathive-research/examples/">Code examples</a><a class="" href="/threathive-research/about/">About</a><a href="https://github.com/the-vibe-dev/threathive-research">GitHub</a></div></div></footer></body></html>

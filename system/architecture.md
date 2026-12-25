@@ -1,5 +1,9 @@
 # Architecture: collection, evidence, analysis, publication
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [System index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 ThreatHive collects internet-facing activity through four independently routed public sensors: Windows, physical ARM, a network honeypot and a web lure. Dedicated cloud edges and encrypted tunnels carry traffic to isolated sensor zones while preserving the initiating source address. The collection ARM board is distinct from the physical ARM analysis lane.
 
 Sensors retain logs and inert artifacts. A separate collector receives narrowly permitted telemetry and verifies guest exports before normalization. Public sensor VMs use guarded hypervisor/guest-agent control instead of gaining trusted management interfaces. Retired remote sites are historical evidence sources, not current service dependencies.
@@ -13,3 +17,9 @@ The private operational dashboard and public research site have different audien
 The diagram deliberately describes roles rather than deployable addresses, bridge names or firewall commands. It is a portfolio explanation, not a network configuration template.
 
 [Source identity](../evidence/system-architecture.json) · [System index](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Next: Containment & recovery](containment.md)
+<!-- repo-nav:end -->

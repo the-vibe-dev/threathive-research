@@ -1,0 +1,45 @@
+{
+  "source": {
+    "id": "wifi-requests",
+    "source_sha256": "385b815258adfd4635d0efe89afa3be576d185d35e6f9e36c0daa707cf6d25d5",
+    "source_name": "wifi_client_encoded_attempts.json"
+  },
+  "records": [
+    {
+      "observed_at_utc": "2026-12-01T01:50:44.322127Z",
+      "capture_bytes": 772,
+      "capture_sha256": "d7d518d1f4e59697857f68a9b5d43bd69b92be26f68a7feb975bff6cd5a2ecb5",
+      "capture_state": "COMPLETE",
+      "normalized_template_sha256": "0635a752a96a8364f0adba3a0c7ca5ac1a6e343695b47622ac12892358102007",
+      "payload_retrieved": false,
+      "execution_observed": false
+    },
+    {
+      "observed_at_utc": "2026-12-08T03:22:19.040218Z",
+      "capture_bytes": 768,
+      "capture_sha256": "4c19dccdd044509b069831905b02a5ee3b2d966342f4603ef667503fa5f4502a",
+      "capture_state": "COMPLETE",
+      "normalized_template_sha256": "0635a752a96a8364f0adba3a0c7ca5ac1a6e343695b47622ac12892358102007",
+      "payload_retrieved": false,
+      "execution_observed": false
+    },
+    {
+      "observed_at_utc": "2026-12-11T00:51:53.891348Z",
+      "capture_bytes": 772,
+      "capture_sha256": "c9dcf984058c46639868f29ce80e991a9fd5363c241d8680dcf83dff0b1c6e31",
+      "capture_state": "COMPLETE",
+      "normalized_template_sha256": "0635a752a96a8364f0adba3a0c7ca5ac1a6e343695b47622ac12892358102007",
+      "payload_retrieved": false,
+      "execution_observed": false
+    },
+    {
+      "observed_at_utc": "2026-12-13T06:14:30.957815Z",
+      "capture_bytes": 768,
+      "capture_sha256": "3d9012e117b0eed9098b6ca738a8715046054cf4f29c5f7acb522b5a4e7e7645",
+      "capture_state": "COMPLETE",
+      "normalized_template_sha256": "0635a752a96a8364f0adba3a0c7ca5ac1a6e343695b47622ac12892358102007",
+      "payload_retrieved": false,
+      "execution_observed": false
+    }
+  ]
+}

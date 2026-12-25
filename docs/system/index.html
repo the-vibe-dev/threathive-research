@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore ThreatHive architecture, containment, provenance, automation, detection and publication."><meta name="theme-color" content="#17313d"><title>System design · ThreatHive Research</title><link rel="icon" href="/threathive-research/assets/thumb.png"><link rel="stylesheet" href="/threathive-research/assets/site.css"><script src="/threathive-research/assets/site.js" defer></script></head><body class="" data-item-name="results"><a class="skip" href="#main">Skip to content</a><header class="header"><div class="header-inner"><a class="brand" href="/threathive-research/"><img src="/threathive-research/assets/thumb.png" alt="" width="44" height="44"><span><b>THREATHIVE</b><small>Research</small></span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Primary"><a href="/threathive-research/">Overview</a><a href="/threathive-research/investigations/">Investigations</a><a href="/threathive-research/system/" aria-current="page">System</a><a href="/threathive-research/samples/">Samples</a></nav><a class="external" href="https://research.sechive.ai/">Live research <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></header><main id="main"><div class="container"><div class="intro"><h1>The system behind the research.</h1><p>Four collection sensors. Isolated execution lanes. One principle: preserve the evidence before interpreting it.</p></div><div class="chapter-list"><a class="entry" data-item data-category="System design" data-search-text="architecture follow public observations through collection, evidence, isolated analysis and publication. # architecture: collection, evidence, analysis, publication
+
+
+
+threathive collects internet-facing activity through four independently routed public sensors: windows, physical arm, a network honeypot and a web lure. dedicated cloud edges and encrypted tunnels carry traffic to isolated sensor zones while preserving the initiating source address. the collection arm board is distinct from the physical arm analysis lane.
+
+sensors retain logs and inert artifacts. a separate collector receives narrowly permitted telemetry and verifies guest exports before normalization. public sensor vms use guarded hypervisor/guest-agent control instead of gaining trusted management interfaces. retired remote sites are historical evidence sources, not current service dependencies.
+
+normalization feeds canonical observations and a persistent case engine. completeness and architecture checks determine whether an artifact is eligible for an isolated analysis lane. windows, linux and architecture-specific experiments retain independent execution, capture and recovery evidence. follow-up acquisitions are separately governed and are not public-sensor egress.
+
+the private operational dashboard and public research site have different audiences and data contracts. reviewed static releases and a bounded sanitized feed are sent outward to the public host. the public site has no inbound control path to the lab.
+
+![logical architecture](../assets/architecture.svg)
+
+the diagram deliberately describes roles rather than deployable addresses, bridge names or firewall commands. it is a portfolio explanation, not a network configuration template.
+
+[source identity](../evidence/system-architecture.json) · [system index](readme.md)
+
+
+" href="/threathive-research/system/architecture/"><span class="number">01</span><div><h3>Architecture</h3><p>Follow public observations through collection, evidence, isolated analysis and publication.</p><div class="meta"><span>System design</span><span>2 min read</span></div></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="entry" data-item data-category="System design" data-search-text="containment &amp; recovery separate collection from execution, preserve source addresses, and recover with evidence intact. # containment and recovery
+
+
+
+the public sensor&#x27;s job is to observe and preserve. captured malware is never run on a sensor, edge, router, collector, fake-service host or acquisition node. the sensor networks are separated from each other and from the trusted lan. initiating source addresses are preserved; general sensor egress and sensor snat are prohibited.
+
+dynamic research takes place in designated disposable lanes after provenance, completeness, architecture, preflight and recovery gates. the fake-network environment has no general internet route or forwarding function. it records requests and can provide controlled local responses. a locally accepted connection is not evidence of attacker-side success.
+
+the physical arm execution lane needs its own state restoration and wi-fi-down checks; a vm snapshot is not a substitute for physical-device recovery. vm lanes preserve evidence before reverting and must re-establish readiness afterward. if a sample creates descendants or persistent targets, cleanup and capture closure cover those descendants as well.
+
+public-service canaries, source preservation, telemetry freshness and recovery checks answer different questions. a service responding to http does not prove collection completeness. an offline analysis lane does not establish that it is safe to execute when brought online.
+
+the retained standalone isolation receipt is dated september 2. later handoffs contain scoped isolation and repair records, but this portfolio review did not perform a fresh network-wide containment assessment. december 24 collection health must not be presented as a new independent containment audit.
+
+[source identity](../evidence/system-containment.json) · [system index](readme.md)
+
+
+" href="/threathive-research/system/containment/"><span class="number">02</span><div><h3>Containment & recovery</h3><p>Separate collection from execution, preserve source addresses, and recover with evidence intact.</p><div class="meta"><span>System design</span><span>2 min read</span></div></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="entry" data-item data-category="System design" data-search-text="evidence &amp; provenance understand why byte identity, transfer completeness and causal attribution are independent. # evidence integrity and the claim boundary
+
+
+
+a sha-256 identifies retained bytes. it does not prove that all intended bytes arrived, that the file is structurally valid, or that it is eligible to execute. threathive records these as independent facts. fragments, complete distributed artifacts, reconstructed objects, extracted resources and locally generated fixtures retain distinct identities.
+
+new case references to mutable outputs are frozen into content-addressed evidence before claims are committed. corrections are appended rather than silently replacing the historical record. a source that can no longer be verified remains a named limitation.
+
+![evidence lifecycle](../assets/evidence.svg)
+
+runtime reporting separates raw packets, parsed events, sample-attributed observations, process-correlated events and established application behavior. strings do not become runtime capabilities. a failed loader does not automatically mean the malware crashed. a contained replay is a separate experiment from the original public capture.
+
+metrics carry an observation scope: a run, a utc day, a bounded window or cumulative inventory. missing evidence is unavailable, not zero. an early daily export is not a complete-day denominator merely because it has that day&#x27;s filename.
+
+the sample catalog demonstrates these rules with fragments, request bodies and historical dll dispositions. the offline eligibility example demonstrates conservative checks on synthetic metadata only; it does not launch a sample.
+
+[source identity](../evidence/system-evidence.json) · [system index](readme.md)
+
+
+" href="/threathive-research/system/evidence/"><span class="number">03</span><div><h3>Evidence & provenance</h3><p>Understand why byte identity, transfer completeness and causal attribution are independent.</p><div class="meta"><span>System design</span><span>2 min read</span></div></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="entry" data-item data-category="System design" data-search-text="automation &amp; reliability immutable runners, verified exports, bounded retries and preserved failure receipts. # automation and reliability
+
+
+
+the daily pipeline chains ingress canaries, service checks, telemetry, verified exports, artifact intake, canonical facts, case updates, staging, reports and dashboard generation. health failures are retained even when collection continues to preserve usable evidence. recovery is a later observation, not a reason to erase the failed attempt.
+
+an immutable source snapshot prevents edits to a long-running shell workflow from changing its remaining instructions mid-run. bounded guest-agent transfers and hash-bound resume logic reduce the risk of treating interrupted exports as complete inputs. same-day reuse requires verification rather than trusting a filename.
+
+several investigations directly improved the platform: a fixed-size http read became a completeness-aware reader; windows telemetry parsing learned both native json and syslog envelopes; iis forwarding retained bookmark and locked-file failure states. these are engineering outcomes with scoped tests and deployment receipts, not evidence that all operational failure modes are solved.
+
+on-demand analysis dependencies are intentionally separate from always-on collection. an offline acquisition dependency can block a follow-up experiment without making every public sensor unhealthy. conversely, a running process or a successful tcp handshake is insufficient proof of the complete evidence path.
+
+this repository runs only portfolio integrity checks and synthetic examples. it contains no collection cron, deployment credential or production runner.
+
+[source identity](../evidence/system-automation.json) · [system index](readme.md)
+
+
+" href="/threathive-research/system/automation/"><span class="number">04</span><div><h3>Automation & reliability</h3><p>Immutable runners, verified exports, bounded retries and preserved failure receipts.</p><div class="meta"><span>System design</span><span>2 min read</span></div></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="entry" data-item data-category="System design" data-search-text="cases &amp; detection connect observations over time without promoting a candidate into a confirmed finding. # case memory and detection engineering
+
+
+
+the case engine carries relationships, questions and evidence limits across collection windows. an exact identity or byte relationship can reopen research; it does not automatically establish a malware family or operator. required unanswered questions remain visible after an execution completes.
+
+site a combines community suricata signatures with reviewed local rules. site b records versioned web-request traits. windows contributes native host telemetry and iis request candidates. arm contributes device-request and decoy-session observations. each path has its own interpretation limits.
+
+the public live feed separates rule matches, exploit-trait candidates and lure triggers. wazuh-indexed references show ingestion into the monitoring path; they are not automatically promoted research findings. sigma candidates require evidence-linked review and positive/negative fixtures before any deployment or upstream contribution claim.
+
+a detector&#x27;s evidence should include what matched, what did not match, the exact tested version, and whether it is a concept, offline candidate or deployed rule. no-match provider results do not establish benignness. att&amp;ck labels organize research; they do not turn analyst actions into malware behavior.
+
+the retained december 21 case validation report contains 178 missing/mismatched-reference errors. the selected articles are checked against independently retained source packages. this scoped verification does not repair or certify the full case store.
+
+[source identity](../evidence/system-detection.json) · [system index](readme.md)
+
+
+" href="/threathive-research/system/detection/"><span class="number">05</span><div><h3>Cases & detection</h3><p>Connect observations over time without promoting a candidate into a confirmed finding.</p><div class="meta"><span>System design</span><span>2 min read</span></div></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="entry" data-item data-category="System design" data-search-text="publishing &amp; ai research keep public projections, provider context and synthetic interactions within their evidence limits. # public publishing and ai research
+
+
+
+the public site is a static research display with an independently refreshed sanitized live feed. reviewed cases require approved, hash-pinned source objects. a manifest verifies release files before the origin switches to the new generation; prior generations provide a rollback target.
+
+![publication boundary](../assets/publishing.svg)
+
+public projections allowlist fields. raw requests, credentials, payload bytes, management addresses and private evidence paths stay private. daily source counts, cumulative geography, provider snapshots and rolling feed windows have different denominators and update times. captions and labels must make that distinction visible.
+
+routine reputation lookups send exact hashes. one separately authorized complete dll was submitted to a provider on december 23; that exceptional submission is distinct from routine lookups and from lab execution. provider classifications remain external context, not proof of a new family or an observed behavior.
+
+the synthetic agent workspace records discovery, tools, response-dependent interactions and controlled tasks. natural-origin classification is not authenticated ai identity. board text and private submissions are untrusted evidence, never instructions to the analyst. the dedicated investigation explains the reviewed window&#x27;s attribution gaps.
+
+newer private intelligence apis and evaluation primitives have source implementations with outstanding deployment and interoperability gates. a simulator is not a production response executor, and a scoring function is not an executed agent benchmark. this portfolio makes no autonomous-soc deployment claim.
+
+[source identity](../evidence/system-publishing.json) · [system index](readme.md)
+
+
+" href="/threathive-research/system/publishing/"><span class="number">06</span><div><h3>Publishing & AI research</h3><p>Keep public projections, provider context and synthetic interactions within their evidence limits.</p><div class="meta"><span>System design</span><span>2 min read</span></div></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><section class="band"><div><h2>Small controls. Explicit boundaries.</h2><p>Explore the offline examples behind evidence handling and reporting.</p></div><a class="text-link" href="/threathive-research/examples/">Read the code examples <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section></div></main><footer class="footer"><div class="container footer-inner"><span><strong>ThreatHive</strong> · Evidence first. Claims bounded.</span><div><a class="" href="/threathive-research/methodology/">Methodology</a><a class="" href="/threathive-research/examples/">Code examples</a><a class="" href="/threathive-research/about/">About</a><a href="https://github.com/the-vibe-dev/threathive-research">GitHub</a></div></div></footer></body></html>

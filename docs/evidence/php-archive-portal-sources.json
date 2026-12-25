@@ -1,0 +1,38 @@
+[
+  {
+    "source_archive": "ThreatHive_Nov10-20_Corrected_Evidence_Handoff_20261122.zip",
+    "archive_sha256": "15f75cf04f2aace62323c6edf0ebfea58f2a857bb3c24ba44cd6c58efcb8608f",
+    "source_report": "WEEK_ANALYSIS.md",
+    "source_member_sha256": "324514eee412d7eb1af1af8268d22e3cc487aba86b6cb2597de940f7bcb45711"
+  },
+  {
+    "source_archive": "ThreatHive_Nov10-20_Corrected_Evidence_Handoff_20261122.zip",
+    "archive_sha256": "15f75cf04f2aace62323c6edf0ebfea58f2a857bb3c24ba44cd6c58efcb8608f",
+    "source_report": "sppb-public-evidence.json",
+    "source_member_sha256": "d03b13f545bedb6a8767083ed718bcf5e1655db3af858dddb8af701f95e811b7"
+  },
+  {
+    "source_archive": "ThreatHive_2026-11-21_Exact_Loader_And_PHP_Canary_Followup.zip",
+    "archive_sha256": "5a17c7bc0fd27ea14481eccbc290269e7e20eafd5d6edae55fa262691277ced7",
+    "source_report": "PHP_CANARY_CASE_REPORT.md",
+    "source_member_sha256": "abc3569e52975c7818738d406d17b8fb734d92248782f4d66233d657568ff104"
+  },
+  {
+    "source_archive": "ThreatHive_2026-11-21_Exact_Loader_And_PHP_Canary_Followup.zip",
+    "archive_sha256": "5a17c7bc0fd27ea14481eccbc290269e7e20eafd5d6edae55fa262691277ced7",
+    "source_report": "canary-observation.json",
+    "source_member_sha256": "40ff0ff25719621fa09300da618bdcf717308e392ebcf3752eecabd583849919"
+  },
+  {
+    "source_archive": "Callback_Interface_Local_Review_20261121.zip",
+    "archive_sha256": "12316e0fe925ae9215f44fd550a01031fd73389be7455aacd74fe4dd8fc96e54",
+    "source_report": "README.md",
+    "source_member_sha256": "e8fc5b5acfd7ec6291e4cda420bb6cafd716dc82db94e0945fd30ce800af0855"
+  },
+  {
+    "source_archive": "Callback_Interface_Local_Review_20261121.zip",
+    "archive_sha256": "12316e0fe925ae9215f44fd550a01031fd73389be7455aacd74fe4dd8fc96e54",
+    "source_report": "interface-get.html",
+    "source_member_sha256": "654a0e964c203f5e9b1c9a557b065a25c50214fbecba9670ced9c00ed84b15b7"
+  }
+]

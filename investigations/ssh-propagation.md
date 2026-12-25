@@ -1,5 +1,9 @@
 # An SSH scanner reached a contained self-transfer
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [Investigations index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 > Natural contained behavior made high-volume TCP/22 attempts. A local fixture accepted one login; the sample then used SFTP to copy 30,304,472 exact bytes and sent an execution request.
 
 **Research question.** What happens after a scanner is given a controlled authentication success?
@@ -45,3 +49,9 @@ The successful login was locally stimulated; the fake server recorded but did no
 The source record is an investigation result, not a claim of current fleet readiness. No malware bytes or working attack chain accompanies this article.
 
 [Source hashes](../evidence/ssh-propagation-sources.json) · [Public investigation](https://research.sechive.ai/hall-of-fame/ssh-propagation/) · [All investigations](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: Three archives. One PHP payload.](php-archive-portal.md) · [Next: A downloader hidden in a Wi-Fi setting](wifi-loader.md)
+<!-- repo-nav:end -->

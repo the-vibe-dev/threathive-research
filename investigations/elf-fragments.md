@@ -1,5 +1,9 @@
 # Two large ELF captures were fragments of an older file
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [Investigations index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 ## The initial ambiguity
 
 Two x86-64 ELF captures in the November 29–December 13 window had distinct hashes. Treating every new hash as a new malware sample would have overstated the result. Their retained byte ranges instead matched exact prefixes of a historical parent object.
@@ -39,3 +43,9 @@ A fragment can still be valuable. It may establish a transfer attempt, identify 
 This case is why the example eligibility function tests completeness separately from the hash-verification flag. Its negative test deliberately supplies a verified hash and a PARTIAL transfer. The result remains ineligible for further dynamic review, demonstrating that identity confidence cannot override a missing-completeness condition.
 
 [All investigations](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: A downloader hidden in a Wi-Fi setting](wifi-loader.md) · [Next: When a short read changed the lab](sharepoint-toolpane.md)
+<!-- repo-nav:end -->

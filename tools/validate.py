@@ -4,10 +4,10 @@ import csv, hashlib, json, re, sys
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
 files = [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts]
-allowed = {".md", ".json", ".csv", ".py", ".yml", ".png", ".svg", ".jpg", ".patch"}
+allowed = {".md", ".json", ".csv", ".py", ".yml", ".png", ".svg", ".jpg", ".patch", ".html", ".css", ".js", ".txt"}
 for p in files:
     rel = p.relative_to(ROOT).as_posix()
-    if p.suffix not in allowed and p.name not in {"LICENSE", ".gitignore"}: errors.append(f"unexpected file type: {rel}")
+    if p.suffix not in allowed and p.name not in {"LICENSE", ".gitignore", ".nojekyll"}: errors.append(f"unexpected file type: {rel}")
     if p.suffix in {".png", ".jpg"}: continue
     text = p.read_text()
     # Patterns assembled to avoid making the scanner match its own source.

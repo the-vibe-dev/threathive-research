@@ -1,5 +1,9 @@
 # Protocol use is observable; AI identity is not
 
+<!-- repo-nav:start -->
+[Research home](../README.md) · [Investigations index](README.md) · [Artifact catalog](../samples/README.md)
+<!-- repo-nav:end -->
+
 ## Research question
 
 Can a synthetic workspace distinguish simple discovery from tool use and completed interactions without assuming that every client is an AI agent?
@@ -44,3 +48,9 @@ A funnel is meaningful only when stages can be joined to the same population and
 The observations support improving instrumentation: independently retained controls, explicit error classes, immutable export identities and marker-issuance links. They do not support a precision estimate for detecting natural AI agents. That would require independent identity ground truth, which these public interactions do not provide.
 
 [All investigations](README.md)
+
+<!-- repo-nav:start -->
+---
+
+[Previous: When a short read changed the lab](sharepoint-toolpane.md)
+<!-- repo-nav:end -->
