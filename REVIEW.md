@@ -27,6 +27,10 @@ The new repository contains no malware binaries, raw capture archives, private l
 
 Screenshots are offline renderings of the retained static release. The live-feed screenshot uses a separately hash-verified December 25 sanitized snapshot, identified in the screenshot receipt; it is not a live connection. See the image captions.
 
+## Hosted CI limitation
+
+GitHub Actions run 51702067660 did not start any job steps because GitHub reported an account billing/spending-limit restriction. This is a hosted-runner availability blocker, not a passing CI result. Eight local control tests and the export validator passed. The workflow remains configured for use after the account restriction is resolved.
+
 ## Release state
 
 Private review edition. The owner must separately decide to make it public. LinkedIn text is a draft, and the public-site backlink remains undeployed. No full-repository clean-CI or fresh penetration-test claim is made.
